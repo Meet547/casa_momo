@@ -30,8 +30,16 @@ export function HeroSection({
     "loading"
   );
 
-  // Connected preloader: listens to real document.fonts.ready + hero <video> readiness
+  // Connected preloader + explicit Safari/Chrome autoplay enforcement
   useEffect(() => {
+    const vid = videoElRef.current;
+    if (vid) {
+      vid.muted = true;
+      vid.defaultMuted = true;
+      vid.playsInline = true;
+      vid.play().catch(() => {});
+    }
+
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduced) {
       const id = window.setTimeout(() => {
@@ -53,9 +61,10 @@ export function HeroSection({
         if (cancelled) return;
         setProgress(100);
         setIntroPhase("portal");
+        vid?.play().catch(() => {});
         window.setTimeout(() => {
           if (!cancelled) setIntroPhase("done");
-        }, 850);
+        }, 750);
       }, wait);
     };
 
@@ -72,9 +81,9 @@ export function HeroSection({
       if (videoReady) finishLoading();
     });
 
-    const vid = videoElRef.current;
     const onVideoReady = () => {
       videoReady = true;
+      vid?.play().catch(() => {});
       if (fontsReady) finishLoading();
     };
 
@@ -85,7 +94,6 @@ export function HeroSection({
       vid.addEventListener("canplay", onVideoReady, { once: true });
     }
 
-    // Safety cap so slow connections never stall the site
     const safety = window.setTimeout(() => {
       fontsReady = true;
       videoReady = true;
@@ -126,9 +134,7 @@ export function HeroSection({
     return () => ctx.revert();
   }, []);
 
-  const videoSrc =
-    heroVideo?.url ||
-    "https://hn1voalbgqbviafn.public.blob.vercel-storage.com/Casa-Momo-Teaser-Compressed-4.mp4";
+  const videoSrc = heroVideo?.url || "/media/hero-teaser.mp4";
   const posterSrc = heroPoster?.url || "/media/hero-interior.png";
   const videoPosition = heroVideo?.focal_point || "50% 50%";
   const videoExpanded = introPhase === "portal" || introPhase === "done";
@@ -139,6 +145,44 @@ export function HeroSection({
       ref={sectionRef}
       className="relative h-[100svh] min-h-[640px] w-full overflow-hidden bg-[#0E1201]"
     >
+      {/* Unclipped Native Video Layer (Never blocked by Safari clip-path compositing) */}
+      <div
+        ref={videoWrapRef}
+        className="absolute inset-0 transform-gpu will-change-transform"
+      >
+        <video
+          ref={videoElRef}
+          src={videoSrc}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          poster={posterSrc}
+          className="h-full w-full object-cover"
+          style={{ objectPosition: videoPosition }}
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-b from-[#0E1201]/45 via-[#0E1201]/12 to-[#0E1201]/75"
+        />
+      </div>
+
+      {/* Curtain Overlay that Fades Out Cleanly on Portal Open */}
+      <AnimatePresence>
+        {!videoExpanded && (
+          <motion.div
+            aria-hidden="true"
+            initial={{ opacity: 1 }}
+            exit={{
+              opacity: 0,
+              transition: { duration: 0.85, ease: [0.16, 1, 0.3, 1] },
+            }}
+            className="pointer-events-none absolute inset-0 z-10 bg-[#0E1201]"
+          />
+        )}
+      </AnimatePresence>
+
       {/* Connected Centered Loading Hairline & Percentage Bar */}
       <AnimatePresence>
         {introPhase === "loading" && (
@@ -149,7 +193,7 @@ export function HeroSection({
             exit={{
               opacity: 0,
               scale: 0.96,
-              transition: { duration: 0.45, ease: [0, 0.75, 0.25, 0.98] },
+              transition: { duration: 0.4, ease: [0, 0.75, 0.25, 0.98] },
             }}
             className="pointer-events-none absolute inset-0 z-30 flex flex-col items-center justify-center gap-3.5 px-6"
           >
@@ -166,51 +210,8 @@ export function HeroSection({
         )}
       </AnimatePresence>
 
-      {/* Expanding Superellipse Video Portal */}
-      <motion.div
-        initial={{
-          clipPath: "inset(38% 44% 38% 44% round 160px)",
-          opacity: 0,
-          scale: 1.18,
-        }}
-        animate={
-          videoExpanded
-            ? {
-                clipPath: "inset(0% 0% 0% 0% round 0px)",
-                opacity: 1,
-                scale: 1,
-              }
-            : {
-                clipPath: "inset(38% 44% 38% 44% round 160px)",
-                opacity: 0.12,
-                scale: 1.18,
-              }
-        }
-        transition={{ duration: 0.95, ease: [0.16, 1, 0.3, 1] }}
-        className="absolute inset-0 will-change-[clip-path,transform,opacity]"
-      >
-        <div ref={videoWrapRef} className="h-full w-full will-change-transform">
-          <video
-            ref={videoElRef}
-            src={videoSrc}
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="auto"
-            poster={posterSrc}
-            className="h-full w-full object-cover"
-            style={{ objectPosition: videoPosition }}
-          />
-        </div>
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-b from-[#0E1201]/45 via-[#0E1201]/12 to-[#0E1201]/75"
-        />
-      </motion.div>
-
       {/* Split Diagonal EL PACRE Serif AURA / NEST Wordmark + Bottom-Left H1 & CTA */}
-      <div className="relative z-10 mx-auto flex h-full max-w-[1440px] flex-col justify-between px-5 pt-16 pb-8 md:px-12 md:pt-8 md:pb-10">
+      <div className="relative z-20 mx-auto flex h-full max-w-[1440px] flex-col justify-between px-5 pt-16 pb-8 md:px-12 md:pt-8 md:pb-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -229,7 +230,7 @@ export function HeroSection({
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={chromeVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
-            transition={{ duration: 0.7, ease: [0, 0.75, 0.25, 0.98] }}
+            transition={{ duration: 0.65, ease: [0, 0.75, 0.25, 0.98] }}
             className="space-y-4 max-w-[384px] pb-1"
           >
             <h1 className="text-[20px] md:text-[28.8px] font-normal leading-[1.2] tracking-[-0.2px] text-[#FFF0CA]">
