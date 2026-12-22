@@ -21,7 +21,15 @@ export async function readLocalDb(): Promise<HotelDatabase> {
       },
       rooms:
         parsed.rooms && parsed.rooms.length > 0
-          ? parsed.rooms
+          ? parsed.rooms.map((room, idx) => ({
+              ...DEFAULT_DATABASE.rooms[idx % DEFAULT_DATABASE.rooms.length],
+              ...room,
+              nightly_rate_inr:
+                typeof room.nightly_rate_inr === "number"
+                  ? room.nightly_rate_inr
+                  : DEFAULT_DATABASE.rooms[idx % DEFAULT_DATABASE.rooms.length]
+                      .nightly_rate_inr,
+            }))
           : DEFAULT_DATABASE.rooms,
       reviews:
         parsed.reviews && parsed.reviews.length > 0

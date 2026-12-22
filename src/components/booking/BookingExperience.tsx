@@ -33,8 +33,9 @@ function addDays(base: Date, days: number) {
   return copy.toISOString().split("T")[0];
 }
 
-function formatINR(amount: number) {
-  return `₹${amount.toLocaleString("en-IN")}`;
+function formatINR(amount?: number | null) {
+  const safe = typeof amount === "number" && Number.isFinite(amount) ? amount : 0;
+  return `₹${safe.toLocaleString("en-IN")}`;
 }
 
 export function BookingExperience({
@@ -50,7 +51,8 @@ export function BookingExperience({
   const [loading, setLoading] = useState(false);
   const [results, setResults] = useState<AvailabilityResult[]>(() =>
     initialRooms.map((room) => {
-      const subtotal = room.nightly_rate_inr * 3;
+      const rate = room.nightly_rate_inr ?? 16500;
+      const subtotal = rate * 3;
       const cleaningFee = 1500;
       const gst = Math.round(subtotal * 0.12);
       return {
@@ -64,7 +66,7 @@ export function BookingExperience({
         short_description: room.short_description,
         cover_image_url: room.cover_image_url,
         cover_focal_point: room.cover_focal_point,
-        nightly_rate_inr: room.nightly_rate_inr,
+        nightly_rate_inr: rate,
         nights: 3,
         cleaning_fee_inr: cleaningFee,
         gst_inr: gst,

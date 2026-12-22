@@ -21,7 +21,8 @@ export async function GET(req: NextRequest) {
   const available = rooms
     .filter((room) => room.max_guests >= guests)
     .map((room) => {
-      const subtotal = room.nightly_rate_inr * nights;
+      const rate = room.nightly_rate_inr ?? 16500;
+      const subtotal = rate * nights;
       const cleaningFee = 1500;
       const gst = Math.round(subtotal * 0.12);
       return {
@@ -35,7 +36,7 @@ export async function GET(req: NextRequest) {
         short_description: room.short_description,
         cover_image_url: room.cover_image_url,
         cover_focal_point: room.cover_focal_point,
-        nightly_rate_inr: room.nightly_rate_inr,
+        nightly_rate_inr: rate,
         nights,
         cleaning_fee_inr: cleaningFee,
         gst_inr: gst,

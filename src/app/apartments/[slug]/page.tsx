@@ -69,7 +69,7 @@ async function ApartmentDetailContent({
             </h1>
             <p className="mt-4 text-[15px] text-[#FFF0CA]/60">
               {room.area_sqm} m² · Max {room.max_guests} Guests · From ₹
-              {room.nightly_rate_inr.toLocaleString("en-IN")} / night
+              {(room.nightly_rate_inr ?? 16500).toLocaleString("en-IN")} / night
             </p>
           </div>
 
