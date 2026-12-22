@@ -10,6 +10,9 @@ import { DEFAULT_SITE_COPY } from "@/data/seed";
 
 gsap.registerPlugin(ScrollTrigger);
 
+// Module-scoped flag: resets on every full browser load/refresh, skips wait on SPA back-nav
+let hasPlayedHeroPreloader = false;
+
 interface HeroSectionProps {
   heroVideo?: SiteMediaSlot;
   heroPoster?: SiteMediaSlot;
@@ -25,12 +28,12 @@ export function HeroSection({
   const videoWrapRef = useRef<HTMLDivElement>(null);
   const videoElRef = useRef<HTMLVideoElement>(null);
 
-  const [progress, setProgress] = useState(12);
-  const [introPhase, setIntroPhase] = useState<"loading" | "portal" | "done">(
+  const [progress, setProgress] = useState(8);
+  const [introPhase, setIntroPhase] = useState<"loading" | "reveal" | "done">(
     "loading"
   );
 
-  // Connected preloader + explicit Safari/Chrome autoplay enforcement
+  // Silky 60fps rAF preloader + explicit Safari/Chrome autoplay enforcement
   useEffect(() => {
     const vid = videoElRef.current;
     if (vid) {
@@ -41,7 +44,8 @@ export function HeroSection({
     }
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) {
+    if (reduced || hasPlayedHeroPreloader) {
+      hasPlayedHeroPreloader = true;
       const id = window.setTimeout(() => {
         setProgress(100);
         setIntroPhase("done");
@@ -51,59 +55,83 @@ export function HeroSection({
 
     let cancelled = false;
     let fontsReady = false;
-    let videoReady = false;
-    const minDoneAt = Date.now() + 450;
+    let videoReady = Boolean(vid && vid.readyState >= 2);
+    let current = 8;
+    let target = 24;
+    let rafId = 0;
+    let holdTimer = 0;
+    let revealTimer = 0;
+    let finished = false;
+    const startTime = performance.now();
+    const minDurationMs = 820;
+    const maxWaitMs = 2200;
+    let lastTime = startTime;
 
-    const finishLoading = () => {
-      if (cancelled) return;
-      const wait = Math.max(0, minDoneAt - Date.now());
-      window.setTimeout(() => {
-        if (cancelled) return;
-        setProgress(100);
-        setIntroPhase("portal");
-        vid?.play().catch(() => {});
-        window.setTimeout(() => {
-          if (!cancelled) setIntroPhase("done");
-        }, 750);
-      }, wait);
-    };
-
-    const tick = window.setInterval(() => {
-      setProgress((prev) => {
-        const cap = fontsReady && videoReady ? 99 : fontsReady ? 85 : 68;
-        if (prev >= cap) return prev;
-        return Math.min(cap, prev + 11);
-      });
-    }, 60);
-
-    document.fonts.ready.then(() => {
+    const onFontsReady = () => {
       fontsReady = true;
-      if (videoReady) finishLoading();
-    });
+    };
+    document.fonts.ready.then(onFontsReady);
 
     const onVideoReady = () => {
       videoReady = true;
       vid?.play().catch(() => {});
-      if (fontsReady) finishLoading();
     };
 
-    if (vid && vid.readyState >= 2) {
-      videoReady = true;
-    } else if (vid) {
+    if (vid && !videoReady) {
+      vid.addEventListener("loadedmetadata", onVideoReady, { once: true });
       vid.addEventListener("loadeddata", onVideoReady, { once: true });
       vid.addEventListener("canplay", onVideoReady, { once: true });
     }
 
-    const safety = window.setTimeout(() => {
-      fontsReady = true;
-      videoReady = true;
-      finishLoading();
-    }, 1250);
+    const step = (now: number) => {
+      if (cancelled) return;
+      const dt = Math.min(48, now - lastTime);
+      lastTime = now;
+      const elapsed = now - startTime;
+
+      // Compute smooth target milestone
+      const timeProgress = Math.min(76, 12 + (elapsed / minDurationMs) * 64);
+      if ((fontsReady && videoReady) || elapsed >= maxWaitMs) {
+        target = elapsed >= minDurationMs ? 100 : Math.max(timeProgress, 88);
+      } else if (fontsReady || videoReady) {
+        target = Math.max(timeProgress, 78);
+      } else {
+        target = timeProgress;
+      }
+
+      // Exponential ease toward target so bar never jumps or stalls abruptly
+      const easeRate = target === 100 ? 0.014 : 0.0085;
+      current += (target - current) * Math.min(1, dt * easeRate);
+
+      if (target === 100 && current >= 99.4 && !finished) {
+        finished = true;
+        current = 100;
+        setProgress(100);
+        hasPlayedHeroPreloader = true;
+
+        holdTimer = window.setTimeout(() => {
+          if (cancelled) return;
+          setIntroPhase("reveal");
+          vid?.play().catch(() => {});
+          revealTimer = window.setTimeout(() => {
+            if (!cancelled) setIntroPhase("done");
+          }, 820);
+        }, 140);
+        return;
+      }
+
+      setProgress(current);
+      rafId = window.requestAnimationFrame(step);
+    };
+
+    rafId = window.requestAnimationFrame(step);
 
     return () => {
       cancelled = true;
-      window.clearInterval(tick);
-      window.clearTimeout(safety);
+      window.cancelAnimationFrame(rafId);
+      window.clearTimeout(holdTimer);
+      window.clearTimeout(revealTimer);
+      vid?.removeEventListener("loadedmetadata", onVideoReady);
       vid?.removeEventListener("loadeddata", onVideoReady);
       vid?.removeEventListener("canplay", onVideoReady);
     };
@@ -137,8 +165,9 @@ export function HeroSection({
   const videoSrc = heroVideo?.url || "/media/hero-teaser.mp4";
   const posterSrc = heroPoster?.url || "/media/hero-interior.png";
   const videoPosition = heroVideo?.focal_point || "50% 50%";
-  const videoExpanded = introPhase === "portal" || introPhase === "done";
-  const chromeVisible = introPhase === "done";
+  const videoExpanded = introPhase === "reveal" || introPhase === "done";
+  const chromeVisible = introPhase === "reveal" || introPhase === "done";
+  const displayPercent = Math.min(100, Math.round(progress));
 
   return (
     <section
@@ -150,62 +179,74 @@ export function HeroSection({
         ref={videoWrapRef}
         className="absolute inset-0 transform-gpu will-change-transform"
       >
-        <video
-          ref={videoElRef}
-          src={videoSrc}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-          poster={posterSrc}
-          className="h-full w-full object-cover"
-          style={{ objectPosition: videoPosition }}
-        />
+        <div
+          className={`h-full w-full transform-gpu transition-transform duration-[1100ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
+            videoExpanded ? "scale-100" : "scale-[1.06]"
+          }`}
+        >
+          <video
+            ref={videoElRef}
+            src={videoSrc}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            poster={posterSrc}
+            className="h-full w-full object-cover"
+            style={{ objectPosition: videoPosition }}
+          />
+        </div>
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-gradient-to-b from-[#0E1201]/45 via-[#0E1201]/12 to-[#0E1201]/75"
         />
       </div>
 
-      {/* Curtain Overlay that Fades Out Cleanly on Portal Open */}
+      {/* Full-Viewport Connected Preloader Curtain (sits cleanly above Navbar until reveal) */}
       <AnimatePresence>
         {!videoExpanded && (
-          <motion.div
-            aria-hidden="true"
-            initial={{ opacity: 1 }}
-            exit={{
-              opacity: 0,
-              transition: { duration: 0.85, ease: [0.16, 1, 0.3, 1] },
-            }}
-            className="pointer-events-none absolute inset-0 z-10 bg-[#0E1201]"
-          />
-        )}
-      </AnimatePresence>
-
-      {/* Connected Centered Loading Hairline & Percentage Bar */}
-      <AnimatePresence>
-        {introPhase === "loading" && (
           <motion.div
             role="status"
             aria-label="Loading Aura Nest experience"
             initial={{ opacity: 1 }}
             exit={{
               opacity: 0,
-              scale: 0.96,
-              transition: { duration: 0.4, ease: [0, 0.75, 0.25, 0.98] },
+              transition: { duration: 0.85, ease: [0.16, 1, 0.3, 1] },
             }}
-            className="pointer-events-none absolute inset-0 z-30 flex flex-col items-center justify-center gap-3.5 px-6"
+            className="fixed inset-0 z-[70] flex flex-col items-center justify-center gap-5 bg-[#0E1201] px-6"
           >
-            <div className="w-48 md:w-56 h-[1px] bg-[#FFF0CA]/20 overflow-hidden">
-              <div
-                className="h-full bg-[#FFF0CA] transition-all duration-150 ease-out"
-                style={{ width: `${progress}%` }}
-              />
-            </div>
-            <span className="text-[12px] tracking-[0.16em] uppercase text-[#FFF0CA]/75 tabular-nums">
-              {progress}% · Mumbai
-            </span>
+            <motion.span
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{
+                opacity: 0,
+                y: -8,
+                transition: { duration: 0.35, ease: [0.22, 1, 0.36, 1] },
+              }}
+              transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+              className="font-display text-[32px] md:text-[42px] tracking-[0.04em] text-[#FFF0CA]"
+            >
+              AURA NEST
+            </motion.span>
+            <motion.div
+              exit={{
+                opacity: 0,
+                scaleX: 0.92,
+                transition: { duration: 0.3, ease: [0.22, 1, 0.36, 1] },
+              }}
+              className="flex flex-col items-center gap-3"
+            >
+              <div className="w-52 md:w-64 h-[1px] bg-[#FFF0CA]/20 overflow-hidden">
+                <div
+                  className="h-full w-full origin-left bg-[#FFF0CA] will-change-transform"
+                  style={{ transform: `scaleX(${progress / 100})` }}
+                />
+              </div>
+              <span className="text-[11px] tracking-[0.18em] uppercase text-[#FFF0CA]/75 tabular-nums">
+                {displayPercent}% · Mumbai
+              </span>
+            </motion.div>
           </motion.div>
         )}
       </AnimatePresence>
@@ -213,9 +254,9 @@ export function HeroSection({
       {/* Split Diagonal EL PACRE Serif AURA / NEST Wordmark + Bottom-Left H1 & CTA */}
       <div className="relative z-20 mx-auto flex h-full max-w-[1440px] flex-col justify-between px-5 pt-16 pb-8 md:px-12 md:pt-8 md:pb-10">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.08, ease: [0, 0.75, 0.25, 0.98] }}
+          initial={{ opacity: 0, y: 24 }}
+          animate={chromeVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
+          transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
           className="select-none pointer-events-none pt-3 md:pt-0"
         >
           <span
@@ -228,9 +269,9 @@ export function HeroSection({
 
         <div className="flex flex-col-reverse md:flex-row md:items-end justify-between gap-6">
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={chromeVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
-            transition={{ duration: 0.65, ease: [0, 0.75, 0.25, 0.98] }}
+            initial={{ opacity: 0, y: 20 }}
+            animate={chromeVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+            transition={{ duration: 0.75, delay: 0.24, ease: [0.16, 1, 0.3, 1] }}
             className="space-y-4 max-w-[384px] pb-1"
           >
             <h1 className="text-[20px] md:text-[28.8px] font-normal leading-[1.2] tracking-[-0.2px] text-[#FFF0CA]">
@@ -246,9 +287,9 @@ export function HeroSection({
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.26, ease: [0, 0.75, 0.25, 0.98] }}
+            initial={{ opacity: 0, y: 24 }}
+            animate={chromeVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
+            transition={{ duration: 0.8, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
             className="select-none pointer-events-none self-end"
           >
             <span
