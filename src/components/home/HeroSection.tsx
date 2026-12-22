@@ -126,7 +126,9 @@ export function HeroSection({
     return () => ctx.revert();
   }, []);
 
-  const videoSrc = heroVideo?.url || "/media/hero-loop.mp4";
+  const videoSrc =
+    heroVideo?.url ||
+    "https://hn1voalbgqbviafn.public.blob.vercel-storage.com/Casa-Momo-Teaser-Compressed-4.mp4";
   const posterSrc = heroPoster?.url || "/media/hero-interior.png";
   const videoPosition = heroVideo?.focal_point || "50% 50%";
   const videoExpanded = introPhase === "portal" || introPhase === "done";
@@ -190,6 +192,7 @@ export function HeroSection({
         <div ref={videoWrapRef} className="h-full w-full will-change-transform">
           <video
             ref={videoElRef}
+            src={videoSrc}
             autoPlay
             muted
             loop
@@ -198,9 +201,7 @@ export function HeroSection({
             poster={posterSrc}
             className="h-full w-full object-cover"
             style={{ objectPosition: videoPosition }}
-          >
-            <source src={videoSrc} type="video/mp4" />
-          </video>
+          />
         </div>
         <div
           aria-hidden="true"

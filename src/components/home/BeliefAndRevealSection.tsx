@@ -67,13 +67,16 @@ export function BeliefAndRevealSection({
         );
       }
 
-      // Dramatic Superellipse Portal Expansion (scale 0.56 + inset rounded mask -> full-bleed 100%)
+      // Dramatic Superellipse Portal Expansion (desktop full inset; gentler on mobile so labels never clip)
       if (revealWrapRef.current && revealInnerImgRef.current) {
+        const isMobile = window.innerWidth < 768;
         gsap.fromTo(
           revealWrapRef.current,
           {
-            clipPath: "inset(10% 24% 10% 24% round 160px)",
-            scale: 0.85,
+            clipPath: isMobile
+              ? "inset(4% 6% 4% 6% round 36px)"
+              : "inset(10% 24% 10% 24% round 160px)",
+            scale: isMobile ? 0.94 : 0.85,
           },
           {
             clipPath: "inset(0% 0% 0% 0% round 0px)",
@@ -81,9 +84,9 @@ export function BeliefAndRevealSection({
             ease: "none",
             scrollTrigger: {
               trigger: revealWrapRef.current,
-              start: "top 88%",
-              end: "center 35%",
-              scrub: 0.5,
+              start: "top 90%",
+              end: "center 40%",
+              scrub: 0.45,
             },
           }
         );

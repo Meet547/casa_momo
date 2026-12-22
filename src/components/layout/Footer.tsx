@@ -97,11 +97,11 @@ export async function Footer() {
         aria-hidden="true"
         className="w-full py-8 md:py-12 select-none overflow-hidden"
       >
-        <div className="marquee-track-footer items-baseline gap-28 md:gap-[162px] px-8">
+        <div className="marquee-track-footer items-baseline gap-12 sm:gap-24 md:gap-[162px] px-6">
           {[0, 1, 2, 3].map((idx) => (
             <div
               key={idx}
-              className="flex items-baseline gap-10 md:gap-16 shrink-0 font-display text-[#FFF0CA] leading-[0.86] tracking-[-0.02em] text-[130px] sm:text-[200px] md:text-[290px]"
+              className="flex items-baseline gap-5 sm:gap-10 md:gap-16 shrink-0 font-display text-[#FFF0CA] leading-[0.86] tracking-[-0.02em] text-[56px] sm:text-[150px] md:text-[290px]"
             >
               <span>AURA</span>
               <span>NEST</span>

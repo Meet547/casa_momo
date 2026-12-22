@@ -113,18 +113,18 @@ export function Navbar({
         </nav>
       </div>
 
-      {/* Mobile Navigation Drawer */}
+      {/* Full-Viewport Mobile Navigation Drawer */}
       {mobileMenuOpen && (
         <div
           id="mobile-nav-drawer"
-          className="md:hidden border-t border-[#FFF0CA]/15 bg-[#0E1201]/95 backdrop-blur-lg px-5 py-6 space-y-4"
+          className="md:hidden fixed inset-x-0 top-[68px] h-[calc(100svh-68px)] bg-[#0E1201] border-t border-[#FFF0CA]/15 px-6 py-10 flex flex-col justify-between z-40"
         >
-          <ul className="space-y-3 text-[22px] text-[#FFF0CA]">
+          <ul className="space-y-5 text-[28px] leading-[1.15] text-[#FFF0CA]">
             <li>
               <Link
                 href="/apartments"
                 onClick={() => setMobileMenuOpen(false)}
-                className="block py-1.5"
+                className="block py-1"
               >
                 Apartments
               </Link>
@@ -133,7 +133,7 @@ export function Navbar({
               <Link
                 href="/about"
                 onClick={() => setMobileMenuOpen(false)}
-                className="block py-1.5"
+                className="block py-1"
               >
                 About
               </Link>
@@ -142,21 +142,24 @@ export function Navbar({
               <Link
                 href="/contact"
                 onClick={() => setMobileMenuOpen(false)}
-                className="block py-1.5"
+                className="block py-1"
               >
                 Contact
               </Link>
             </li>
-            <li>
+            <li className="pt-2">
               <Link
                 href="/book"
                 onClick={() => setMobileMenuOpen(false)}
-                className="block py-1.5 text-[#BC6F45]"
+                className="block py-1 text-[#BC6F45]"
               >
                 Book Your Stay ↗
               </Link>
             </li>
           </ul>
+          <p className="text-[13px] text-[#FFF0CA]/50">
+            Aura Nest · Kala Ghoda, Mumbai
+          </p>
         </div>
       )}
     </header>

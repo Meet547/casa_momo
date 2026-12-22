@@ -56,25 +56,25 @@ async function ApartmentDetailContent({
         ctaHref={`/book?room=${room.slug}`}
       />
       <main id="main-content" tabIndex={-1} className="relative bg-[#0E1201]">
-        {/* Sticky Title + Alternating Scroll Gallery (Photos Scroll Over Centered Sticky Title) */}
-        <section className="relative mx-auto max-w-[1440px] px-5 md:px-12 pb-28">
-          {/* Sticky Centered Hero Title */}
-          <div className="sticky top-0 z-0 flex h-[88svh] flex-col items-center justify-center text-center pointer-events-none select-none">
-            <div className="mb-6 inline-flex items-center gap-2 rounded-[2px] bg-[#FFF0CA]/[0.07] px-3.5 py-2 text-[13px] text-[#FFF0CA]/80 backdrop-blur-sm casa-scroll-hint">
+        {/* Sticky Title + Alternating Scroll Gallery (Responsive: clean stack on mobile, sticky over-title on desktop) */}
+        <section className="relative mx-auto max-w-[1440px] px-5 md:px-12 pb-16 md:pb-28">
+          {/* Hero Title */}
+          <div className="pt-28 pb-10 md:pt-0 md:pb-0 md:sticky md:top-0 md:z-0 flex md:h-[88svh] flex-col items-center justify-center text-center md:pointer-events-none select-none">
+            <div className="mb-4 md:mb-6 inline-flex items-center gap-2 rounded-[2px] bg-[#FFF0CA]/[0.07] px-3.5 py-2 text-[13px] text-[#FFF0CA]/80 backdrop-blur-sm casa-scroll-hint">
               <ArrowDown className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Scroll to Explore</span>
             </div>
-            <h1 className="text-[clamp(48px,12.5vw,180px)] font-normal leading-[0.95] tracking-[-0.025em] text-[#FFF0CA]">
+            <h1 className="text-[clamp(44px,12.5vw,180px)] font-normal leading-[0.95] tracking-[-0.025em] text-[#FFF0CA]">
               {room.name}
             </h1>
-            <p className="mt-4 text-[15px] text-[#FFF0CA]/60">
+            <p className="mt-3 md:mt-4 text-[14px] md:text-[15px] text-[#FFF0CA]/60">
               {room.area_sqm} m² · Max {room.max_guests} Guests · From ₹
               {(room.nightly_rate_inr ?? 16500).toLocaleString("en-IN")} / night
             </p>
           </div>
 
-          {/* Alternating Left / Right Gallery Photos Scrolling Over Title */}
-          <div className="relative z-10 space-y-24 md:space-y-44 -mt-[24svh] pb-16">
+          {/* Alternating Left / Right Gallery Photos */}
+          <div className="relative z-10 space-y-6 md:space-y-44 mt-2 md:-mt-[24svh] pb-10 md:pb-16">
             {sortedPhotos.map((photo, idx) => {
               const isRight = idx % 2 === 1;
               return (
@@ -105,8 +105,8 @@ async function ApartmentDetailContent({
             })}
           </div>
 
-          {/* Sticky Bottom-Center Pulsing Check Availability CTA */}
-          <div className="sticky bottom-6 md:bottom-10 z-20 flex justify-center pointer-events-none">
+          {/* Check Availability CTA (Static below gallery on mobile; sticky pulsing at bottom on desktop) */}
+          <div className="pt-4 md:pt-0 md:sticky md:bottom-10 z-20 flex justify-center md:pointer-events-none">
             <div className="pointer-events-auto rounded-[2px] bg-[#0E1201]/70 p-1 backdrop-blur-md">
               <WaveButton
                 href={`/book?room=${room.slug}`}

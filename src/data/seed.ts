@@ -45,7 +45,7 @@ export const DEFAULT_SITE_MEDIA: SiteMediaSlot[] = [
     section_group: "hero",
     label: "Hero Looping Video",
     media_type: "video",
-    url: "/media/hero-loop.mp4",
+    url: "https://hn1voalbgqbviafn.public.blob.vercel-storage.com/Casa-Momo-Teaser-Compressed-4.mp4",
     focal_point: "50% 50%",
     recommended_ratio: "16:9",
     caption: "Boutique Residence · Kala Ghoda, Mumbai",

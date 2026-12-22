@@ -215,7 +215,8 @@ export function BookingExperience({
                 name="guests"
                 value={guests}
                 onChange={(e) => setGuests(Number(e.target.value))}
-                className="w-full h-[52px] appearance-none rounded-[2px] border border-[#FFF0CA]/20 bg-[#0E1201] pl-4 pr-10 text-[15px] text-[#FFF0CA]"
+                style={{ WebkitAppearance: "none", appearance: "none" }}
+                className="w-full h-[52px] appearance-none bg-none rounded-[2px] border border-[#FFF0CA]/20 bg-[#0E1201] pl-4 pr-10 py-0 leading-[50px] text-[15px] text-[#FFF0CA]"
               >
                 {[1, 2, 3, 4, 5, 6].map((num) => (
                   <option key={num} value={num}>

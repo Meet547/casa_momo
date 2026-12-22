@@ -32,15 +32,15 @@ export function RouteTransition({ children }: { children: React.ReactNode }) {
         {curtainOpen && (
           <motion.div
             aria-hidden="true"
-            initial={{ opacity: 0.92 }}
-            animate={{ opacity: 0.92 }}
+            initial={{ opacity: 0.94 }}
+            animate={{ opacity: 0.94 }}
             exit={{
               opacity: 0,
               transition: { duration: 0.28, ease: [0.22, 1, 0.36, 1] },
             }}
             className="pointer-events-none fixed inset-0 z-[68] flex items-center justify-center bg-[#0E1201]"
           >
-            <span className="font-display text-[34px] md:text-[44px] tracking-[0.04em] text-[#FFF0CA]">
+            <span className="-translate-y-10 font-display text-[34px] md:text-[44px] tracking-[0.04em] text-[#FFF0CA]">
               AURA NEST
             </span>
           </motion.div>

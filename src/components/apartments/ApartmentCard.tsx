@@ -52,26 +52,26 @@ export function ApartmentCard({
         );
       }
 
-      // Masked word reveal (translateY(50px) rotate(8deg) -> 0)
+      // Masked word reveal on desktop; keep crisp and immediately visible on mobile
       if (titleWordsRef.current) {
         const words = titleWordsRef.current.querySelectorAll("[data-title-word]");
         const rect = cardRef.current!.getBoundingClientRect();
-        if (rect.top < window.innerHeight * 0.95) {
+        if (window.innerWidth < 768 || rect.top < window.innerHeight * 0.95) {
           gsap.set(words, { y: 0, rotate: 0, opacity: 1 });
         } else {
           gsap.fromTo(
             words,
-            { y: 42, rotate: 6, opacity: 0.2 },
+            { y: 36, rotate: 5, opacity: 0.2 },
             {
               y: 0,
               rotate: 0,
               opacity: 1,
-              duration: 0.75,
-              stagger: 0.06,
+              duration: 0.7,
+              stagger: 0.05,
               ease: "power3.out",
               scrollTrigger: {
                 trigger: titleWordsRef.current,
-                start: "top 96%",
+                start: "top 98%",
                 once: true,
               },
             }
