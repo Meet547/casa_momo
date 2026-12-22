@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState } from "react";
-import { Calendar, Check, ChevronDown, Users } from "lucide-react";
+import { Calendar, Check, Users } from "lucide-react";
 import { Room } from "@/types/hotel";
 import { WaveButton } from "@/components/ui/WaveButton";
 
@@ -209,26 +209,20 @@ export function BookingExperience({
               <Users className="w-3.5 h-3.5" aria-hidden="true" />
               Guests
             </label>
-            <div className="relative">
-              <select
-                id="guests"
-                name="guests"
-                value={guests}
-                onChange={(e) => setGuests(Number(e.target.value))}
-                style={{ WebkitAppearance: "none", appearance: "none" }}
-                className="w-full h-[52px] appearance-none bg-none rounded-[2px] border border-[#FFF0CA]/20 bg-[#0E1201] pl-4 pr-10 py-0 leading-[50px] text-[15px] text-[#FFF0CA]"
-              >
-                {[1, 2, 3, 4, 5, 6].map((num) => (
-                  <option key={num} value={num}>
-                    {num} {num === 1 ? "Guest" : "Guests"}
-                  </option>
-                ))}
-              </select>
-              <ChevronDown
-                className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#FFF0CA]/60"
-                aria-hidden="true"
-              />
-            </div>
+            <select
+              id="guests"
+              name="guests"
+              value={guests}
+              onChange={(e) => setGuests(Number(e.target.value))}
+              style={{ colorScheme: "dark" }}
+              className="w-full h-[52px] rounded-[2px] border border-[#FFF0CA]/20 bg-[#0E1201] px-4 text-[15px] text-[#FFF0CA]"
+            >
+              {[1, 2, 3, 4, 5, 6].map((num) => (
+                <option key={num} value={num}>
+                  {num} {num === 1 ? "Guest" : "Guests"}
+                </option>
+              ))}
+            </select>
           </div>
 
           <div className="md:col-span-2">
