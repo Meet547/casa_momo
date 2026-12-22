@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 380" fill="none">
+  <defs>
+    <radialGradient id="clayBody" cx="35%" cy="38%" r="65%">
+      <stop offset="0%" stop-color="#D79067"/>
+      <stop offset="48%" stop-color="#B86B42"/>
+      <stop offset="85%" stop-color="#7B4022"/>
+      <stop offset="100%" stop-color="#4B2512"/>
+    </radialGradient>
+    <linearGradient id="neckGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6B371C"/>
+      <stop offset="35%" stop-color="#D58E64"/>
+      <stop offset="100%" stop-color="#4E2612"/>
+    </linearGradient>
+    <filter id="vaseShadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="20" stdDeviation="14" flood-color="#000000" flood-opacity="0.75"/>
+    </filter>
+  </defs>
+  <!-- Dried olive stems -->
+  <g stroke="#9D9672" stroke-width="2.4" stroke-linecap="round">
+    <path d="M158 118 C148 82 126 52 94 32"/>
+    <path d="M162 118 C176 76 196 48 228 28"/>
+    <path d="M160 118 C160 78 164 46 154 20"/>
+  </g>
+  <!-- Olive leaves -->
+  <g fill="#7A805A">
+    <ellipse cx="114" cy="48" rx="11" ry="4" transform="rotate(-32 114 48)"/>
+    <ellipse cx="132" cy="70" rx="10" ry="3.8" transform="rotate(-22 132 70)"/>
+    <ellipse cx="204" cy="48" rx="11" ry="4" transform="rotate(28 204 48)"/>
+    <ellipse cx="188" cy="72" rx="10" ry="3.8" transform="rotate(20 188 72)"/>
+    <ellipse cx="158" cy="36" rx="10" ry="3.8" transform="rotate(-78 158 36)"/>
+  </g>
+  <g filter="url(#vaseShadow)">
+    <!-- Vase rim & neck -->
+    <path d="M132 116 L138 148 L182 148 L188 116 Z" fill="url(#neckGrad)"/>
+    <ellipse cx="160" cy="116" rx="28" ry="6.5" fill="#462210" stroke="#D79067" stroke-width="1.5"/>
+    <!-- Amphora body -->
+    <path d="M138 148 C108 166 86 208 88 258 C90 306 118 336 160 336 C202 336 230 306 232 258 C234 208 212 166 182 148 Z" fill="url(#clayBody)"/>
+    <!-- Hand-thrown ridges -->
+    <path d="M98 220 C138 232 182 232 222 220" stroke="#FFF0CA" stroke-opacity="0.16" stroke-width="2" fill="none"/>
+    <path d="M94 268 C136 280 184 280 226 268" stroke="#3B1B0C" stroke-opacity="0.35" stroke-width="2" fill="none"/>
+  </g>
+</svg>

@@ -98,8 +98,8 @@ export const DEFAULT_SITE_MEDIA: SiteMediaSlot[] = [
       },
       {
         id: "cutout-2",
-        url: "/media/cutouts/travertine-vase.jpg",
-        caption: "Travertine Table & Ceramic Vase",
+        url: "/media/cutouts/mushroom-lamp.svg",
+        caption: "Travertine Mushroom Table Lamp",
         tag: "Design",
       },
       {
@@ -110,20 +110,20 @@ export const DEFAULT_SITE_MEDIA: SiteMediaSlot[] = [
       },
       {
         id: "cutout-4",
-        url: "/media/cutouts/paper-lamp.jpg",
-        caption: "Warm Paper & Linen Floor Lamp",
+        url: "/media/cutouts/amphora-vase.svg",
+        caption: "Hand-Thrown Clay Amphora & Olive",
         tag: "Warmth",
       },
       {
         id: "cutout-5",
-        url: "/media/cutouts/terracotta-vessels.jpg",
-        caption: "Hand-Thrown Terracotta Vessels",
+        url: "/media/cutouts/monstera-planter.svg",
+        caption: "Terracotta Courtyard Botanical",
         tag: "Warmth",
       },
       {
         id: "cutout-6",
-        url: "/media/cutouts/brass-key.jpg",
-        caption: "Unlacquered Brass Key & Stone",
+        url: "/media/cutouts/brass-pendant.svg",
+        caption: "Sculpted Brushed Brass Sconce",
         tag: "Vintage",
       },
     ],

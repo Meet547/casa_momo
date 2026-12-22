@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 380" fill="none">
+  <defs>
+    <linearGradient id="potGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6F3C21"/>
+      <stop offset="32%" stop-color="#C87A4E"/>
+      <stop offset="72%" stop-color="#A85C35"/>
+      <stop offset="100%" stop-color="#532A14"/>
+    </linearGradient>
+    <linearGradient id="leafLight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#768552"/>
+      <stop offset="100%" stop-color="#354020"/>
+    </linearGradient>
+    <linearGradient id="leafDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#57643A"/>
+      <stop offset="100%" stop-color="#222913"/>
+    </linearGradient>
+    <filter id="plantShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="14" flood-color="#000000" flood-opacity="0.78"/>
+    </filter>
+  </defs>
+  <g filter="url(#plantShadow)">
+    <!-- Stems -->
+    <path d="M170 220 C162 172 130 132 98 106" stroke="#4D5A34" stroke-width="4" stroke-linecap="round"/>
+    <path d="M170 220 C176 164 186 116 184 72" stroke="#5E6D41" stroke-width="4" stroke-linecap="round"/>
+    <path d="M170 220 C188 176 226 146 256 124" stroke="#45502E" stroke-width="4" stroke-linecap="round"/>
+    <!-- Botanical leaves -->
+    <path d="M98 106 C64 88 46 116 64 148 C82 176 118 164 128 134 C132 120 116 112 98 106 Z" fill="url(#leafDark)"/>
+    <path d="M184 72 C154 44 128 66 138 104 C148 138 188 144 210 114 C224 94 206 78 184 72 Z" fill="url(#leafLight)"/>
+    <path d="M256 124 C236 98 204 114 206 150 C208 182 246 186 268 162 C282 148 272 132 256 124 Z" fill="url(#leafLight)"/>
+    <!-- Terracotta Planter -->
+    <path d="M116 218 L128 326 C130 334 210 334 212 326 L224 218 Z" fill="url(#potGrad)"/>
+    <rect x="110" y="206" width="120" height="18" rx="4" fill="url(#potGrad)"/>
+    <ellipse cx="170" cy="206" rx="56" ry="5" fill="#41200E"/>
+  </g>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 360" fill="none">
+  <defs>
+    <radialGradient id="domeGrad" cx="42%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#FFF7DC"/>
+      <stop offset="45%" stop-color="#E7CFA0"/>
+      <stop offset="85%" stop-color="#B89B6A"/>
+      <stop offset="100%" stop-color="#8F7347"/>
+    </radialGradient>
+    <linearGradient id="stemGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8B7452"/>
+      <stop offset="32%" stop-color="#DFC9A1"/>
+      <stop offset="68%" stop-color="#C8AF82"/>
+      <stop offset="100%" stop-color="#766041"/>
+    </linearGradient>
+    <radialGradient id="warmGlow" cx="50%" cy="55%" r="50%">
+      <stop offset="0%" stop-color="#FFF0CA" stop-opacity="0.45"/>
+      <stop offset="60%" stop-color="#BC6F45" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#0E1201" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="softShadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="18" stdDeviation="14" flood-color="#000000" flood-opacity="0.72"/>
+    </filter>
+  </defs>
+  <ellipse cx="160" cy="182" rx="138" ry="118" fill="url(#warmGlow)"/>
+  <g filter="url(#softShadow)">
+    <!-- Travertine column & flared base -->
+    <path d="M126 174 C126 226 116 266 96 296 C92 302 98 308 160 308 C222 308 228 302 224 296 C204 266 194 226 194 174 Z" fill="url(#stemGrad)"/>
+    <ellipse cx="160" cy="303" rx="64" ry="8" fill="#6F593B" opacity="0.55"/>
+    <!-- Warm underside light reflection -->
+    <ellipse cx="160" cy="174" rx="102" ry="18" fill="#FFF2CD" opacity="0.88"/>
+    <!-- Sculpted mushroom dome -->
+    <path d="M58 174 C58 98 102 58 160 58 C218 58 262 98 262 174 C228 182 92 182 58 174 Z" fill="url(#domeGrad)"/>
+    <!-- Subtle specular rim -->
+    <path d="M74 152 C78 106 112 72 156 68" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>

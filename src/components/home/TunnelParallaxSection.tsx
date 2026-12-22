@@ -8,23 +8,22 @@ import { DEFAULT_SITE_COPY } from "@/data/seed";
 
 gsap.registerPlugin(ScrollTrigger);
 
-// Asymmetric radial depth coordinates & depth multipliers for interactive mouse parallax
 const CUTOUT_SPECS = [
-  { startX: -14, startY: -10, endX: -48, endY: -38, rot: -8, depth: 1.4, studioDarkBg: true },
-  { startX: 15, startY: -12, endX: 46, endY: -34, rot: 7, depth: 1.1, studioDarkBg: false },
-  { startX: -16, startY: 12, endX: -50, endY: 28, rot: -6, depth: 1.5, studioDarkBg: true },
-  { startX: 15, startY: 12, endX: 48, endY: 32, rot: 8, depth: 1.2, studioDarkBg: false },
-  { startX: -3, startY: -16, endX: -14, endY: -44, rot: 4, depth: 0.9, studioDarkBg: false },
-  { startX: 5, startY: 16, endX: 16, endY: 42, rot: -5, depth: 1.0, studioDarkBg: false },
+  { startX: -14, startY: -10, endX: -48, endY: -38, rot: -7, depth: 1.35 },
+  { startX: 15, startY: -12, endX: 46, endY: -35, rot: 6, depth: 1.1 },
+  { startX: -16, startY: 12, endX: -50, endY: 28, rot: -5, depth: 1.45 },
+  { startX: 15, startY: 12, endX: 48, endY: 32, rot: 7, depth: 1.2 },
+  { startX: -3, startY: -16, endX: -14, endY: -44, rot: 4, depth: 0.9 },
+  { startX: 5, startY: 16, endX: 16, endY: 42, rot: -5, depth: 1.0 },
 ];
 
-const FALLBACK_CUTOUTS = [
-  { id: "cutout-1", url: "/media/cutouts/cognac-chair.jpg", caption: "Cognac Lounge Chair" },
-  { id: "cutout-2", url: "/media/cutouts/travertine-vase.jpg", caption: "Travertine & Vase" },
-  { id: "cutout-3", url: "/media/cutouts/bauhaus-table.jpg", caption: "Bauhaus Side Table" },
-  { id: "cutout-4", url: "/media/cutouts/paper-lamp.jpg", caption: "Paper Floor Lamp" },
-  { id: "cutout-5", url: "/media/cutouts/terracotta-vessels.jpg", caption: "Terracotta Vessels" },
-  { id: "cutout-6", url: "/media/cutouts/brass-key.jpg", caption: "Brass Key & Stone" },
+const REFERENCE_CUTOUTS = [
+  { id: "cutout-1", url: "/media/cutouts/cognac-chair.jpg", caption: "1960s Cognac Leather Lounge Chair" },
+  { id: "cutout-2", url: "/media/cutouts/mushroom-lamp.svg", caption: "Travertine Mushroom Table Lamp" },
+  { id: "cutout-3", url: "/media/cutouts/bauhaus-table.jpg", caption: "Bauhaus Chrome & Oak Side Table" },
+  { id: "cutout-4", url: "/media/cutouts/amphora-vase.svg", caption: "Hand-Thrown Clay Amphora" },
+  { id: "cutout-5", url: "/media/cutouts/monstera-planter.svg", caption: "Terracotta Courtyard Botanical" },
+  { id: "cutout-6", url: "/media/cutouts/brass-pendant.svg", caption: "Sculpted Brushed Brass Sconce" },
 ];
 
 export function TunnelParallaxSection({
@@ -35,17 +34,22 @@ export function TunnelParallaxSection({
   copy?: SiteCopy;
 }) {
   const outerRef = useRef<HTMLElement>(null);
-  const archRef = useRef<SVGSVGElement>(null);
-  const glowRef = useRef<HTMLDivElement>(null);
+  const windowSvgRef = useRef<SVGSVGElement>(null);
   const textRef = useRef<HTMLDivElement>(null);
   const [pointer, setPointer] = useState({ x: 0, y: 0 });
-  const [activeCaption, setActiveCaption] = useState<string | null>(null);
+
+  const hasLegacyRoomBoxes = media?.items?.some(
+    (item) =>
+      item.url.includes("travertine-vase.jpg") ||
+      item.url.includes("paper-lamp.jpg") ||
+      item.url.includes("terracotta-vessels.jpg") ||
+      item.url.includes("brass-key.jpg")
+  );
 
   const items =
-    media?.items?.length &&
-    !media.items[0].url.endsWith(".svg")
+    media?.items?.length && !hasLegacyRoomBoxes
       ? media.items
-      : FALLBACK_CUTOUTS;
+      : REFERENCE_CUTOUTS;
 
   useEffect(() => {
     const outer = outerRef.current;
@@ -68,20 +72,12 @@ export function TunnelParallaxSection({
         },
       });
 
-      if (archRef.current) {
+      // Exact clean arched European window scaling smoothly outward toward the viewer
+      if (windowSvgRef.current) {
         tl.fromTo(
-          archRef.current,
-          { scale: 0.78, opacity: 0.32 },
-          { scale: 1.55, opacity: 0.92, ease: "none" },
-          0
-        );
-      }
-
-      if (glowRef.current) {
-        tl.fromTo(
-          glowRef.current,
-          { scale: 0.6, opacity: 0.45 },
-          { scale: 1.35, opacity: 0.95, ease: "none" },
+          windowSvgRef.current,
+          { scale: 0.55, opacity: 0.25 },
+          { scale: 2.35, opacity: 0.85, ease: "none" },
           0
         );
       }
@@ -89,8 +85,8 @@ export function TunnelParallaxSection({
       if (textRef.current) {
         tl.fromTo(
           textRef.current,
-          { scale: 0.9, opacity: 0.85 },
-          { scale: 1.06, opacity: 1, ease: "none" },
+          { scale: 0.9, opacity: 0.6 },
+          { scale: 1.05, opacity: 1, ease: "none" },
           0
         );
       }
@@ -100,16 +96,16 @@ export function TunnelParallaxSection({
         tl.fromTo(
           node,
           {
-            xPercent: t.startX * 3.0,
-            yPercent: t.startY * 3.0,
-            scale: 0.48,
-            opacity: 0.55,
+            xPercent: t.startX * 2.8,
+            yPercent: t.startY * 2.8,
+            scale: 0.35,
+            opacity: 0.25,
             rotate: 0,
           },
           {
-            xPercent: t.endX * 5.0,
-            yPercent: t.endY * 5.0,
-            scale: 1.65,
+            xPercent: t.endX * 5.2,
+            yPercent: t.endY * 5.2,
+            scale: 1.75,
             opacity: 1,
             rotate: t.rot,
             ease: "none",
@@ -132,104 +128,112 @@ export function TunnelParallaxSection({
         setPointer({ x: nx, y: ny });
       }}
       onMouseLeave={() => setPointer({ x: 0, y: 0 })}
-      className="relative h-[340svh] bg-[#0E1201]"
+      className="relative h-[420svh] bg-[#0E1201]"
     >
       <div className="sticky top-0 flex h-[100svh] w-full items-center justify-center overflow-hidden px-5">
-        {/* Warm Radial Atmospheric Room Glow */}
-        <div
-          ref={glowRef}
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 flex items-center justify-center will-change-transform"
-        >
-          <div
-            className="h-[72vmin] w-[72vmin] rounded-full"
-            style={{
-              background:
-                "radial-gradient(circle, rgba(188,111,69,0.28) 0%, rgba(255,240,202,0.09) 42%, rgba(14,18,1,0) 74%)",
-            }}
-          />
-        </div>
-
-        {/* Illuminated Arched Window Corridor SVG */}
+        {/* Clean Arched European Window SVG Matching Reference (No diagonal spiderweb lines) */}
         <svg
-          ref={archRef}
+          ref={windowSvgRef}
           aria-hidden="true"
-          viewBox="0 0 1440 900"
-          preserveAspectRatio="xMidYMid slice"
+          viewBox="0 0 1200 900"
+          preserveAspectRatio="xMidYMid meet"
           className="pointer-events-none absolute inset-0 h-full w-full will-change-transform"
           style={{
-            transform: `translate3d(${pointer.x * -14}px, ${pointer.y * -10}px, 0)`,
+            transform: `translate3d(${pointer.x * -10}px, ${pointer.y * -8}px, 0)`,
             transition: "transform 0.35s ease-out",
           }}
         >
+          {/* Outer arched window frame */}
           <path
-            d="M 180 900 V 360 A 540 540 0 0 1 1260 360 V 900"
+            d="M 330 880 V 350 A 270 270 0 0 1 870 350 V 880 Z"
             fill="none"
             stroke="#FFF0CA"
             strokeWidth="1.25"
-            strokeOpacity="0.28"
+            strokeOpacity="0.45"
           />
+          {/* Inner arched casement frame */}
           <path
-            d="M 380 900 V 410 A 340 340 0 0 1 1060 410 V 900"
+            d="M 358 854 V 356 A 242 242 0 0 1 842 356 V 854 Z"
             fill="none"
             stroke="#FFF0CA"
-            strokeWidth="1.35"
-            strokeOpacity="0.4"
+            strokeWidth="1"
+            strokeOpacity="0.3"
           />
-          <path
-            d="M 540 900 V 440 A 180 180 0 0 1 900 440 V 900"
-            fill="none"
+          {/* Central vertical casement mullion */}
+          <line
+            x1="600"
+            y1="114"
+            x2="600"
+            y2="854"
             stroke="#FFF0CA"
-            strokeWidth="1.5"
-            strokeOpacity="0.55"
+            strokeWidth="1"
+            strokeOpacity="0.35"
           />
-          <line x1="0" y1="0" x2="540" y2="330" stroke="#FFF0CA" strokeWidth="1" strokeOpacity="0.28" />
-          <line x1="1440" y1="0" x2="900" y2="330" stroke="#FFF0CA" strokeWidth="1" strokeOpacity="0.28" />
-          <line x1="0" y1="900" x2="540" y2="620" stroke="#FFF0CA" strokeWidth="1" strokeOpacity="0.28" />
-          <line x1="1440" y1="900" x2="900" y2="620" stroke="#FFF0CA" strokeWidth="1" strokeOpacity="0.28" />
-          <line x1="720" y1="0" x2="720" y2="900" stroke="#FFF0CA" strokeWidth="0.9" strokeOpacity="0.16" />
+          {/* Horizontal transom bar at arch springline */}
+          <line
+            x1="358"
+            y1="356"
+            x2="842"
+            y2="356"
+            stroke="#FFF0CA"
+            strokeWidth="1"
+            strokeOpacity="0.35"
+          />
+          {/* Lower pane muntin bars */}
+          <line
+            x1="358"
+            y1="605"
+            x2="842"
+            y2="605"
+            stroke="#FFF0CA"
+            strokeWidth="0.9"
+            strokeOpacity="0.24"
+          />
         </svg>
 
-        {/* Studio Photographic Design Objects with Feathered Edge Blending & 3D Pointer Parallax */}
-        <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+        {/* Background-Free Sculpted Objects & Studio Cutouts */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 flex items-center justify-center"
+        >
           {items.slice(0, 6).map((item, idx) => {
             const spec = CUTOUT_SPECS[idx % CUTOUT_SPECS.length];
-            const isStudioIsolated =
-              item.url.includes("cognac-chair") || item.url.includes("bauhaus-table");
+            const isDarkStudioPhoto = !item.url.endsWith(".svg");
             return (
               <div
                 key={item.id}
                 data-tunnel-item
-                onMouseEnter={() => setActiveCaption(item.caption)}
-                onMouseLeave={() => setActiveCaption(null)}
-                className="pointer-events-auto absolute w-40 h-40 sm:w-52 sm:h-52 md:w-64 md:h-64 will-change-transform cursor-default"
+                className="absolute w-40 h-40 sm:w-52 sm:h-52 md:w-64 md:h-64 will-change-transform"
                 style={{
                   transform: `translate(${spec.startX * 2}px, ${spec.startY * 2}px)`,
                 }}
               >
                 <div
-                  className="h-full w-full transition-transform duration-300 ease-out hover:scale-105"
+                  className="h-full w-full"
                   style={{
-                    transform: `translate3d(${pointer.x * 38 * spec.depth}px, ${
-                      pointer.y * 28 * spec.depth
+                    transform: `translate3d(${pointer.x * 34 * spec.depth}px, ${
+                      pointer.y * 26 * spec.depth
                     }px, 0)`,
+                    transition: "transform 0.35s ease-out",
                   }}
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={item.url}
-                    alt={item.caption}
-                    className={`h-full w-full object-cover ${
-                      isStudioIsolated ? "mix-blend-lighten" : ""
+                    alt=""
+                    className={`h-full w-full object-contain ${
+                      isDarkStudioPhoto ? "mix-blend-lighten" : ""
                     }`}
-                    style={{
-                      maskImage: isStudioIsolated
-                        ? "radial-gradient(circle, black 54%, transparent 94%)"
-                        : "radial-gradient(ellipse 68% 72% at 50% 50%, black 46%, transparent 94%)",
-                      WebkitMaskImage: isStudioIsolated
-                        ? "radial-gradient(circle, black 54%, transparent 94%)"
-                        : "radial-gradient(ellipse 68% 72% at 50% 50%, black 46%, transparent 94%)",
-                    }}
+                    style={
+                      isDarkStudioPhoto
+                        ? {
+                            maskImage:
+                              "radial-gradient(circle, black 54%, transparent 94%)",
+                            WebkitMaskImage:
+                              "radial-gradient(circle, black 54%, transparent 94%)",
+                          }
+                        : undefined
+                    }
                   />
                 </div>
               </div>
@@ -237,24 +241,19 @@ export function TunnelParallaxSection({
           })}
         </div>
 
-        {/* Luminous Centered Headline + Interactive Object Label */}
+        {/* Clean Centered Lay Grotesk Headline Matching Reference (No eyebrow, pure #0E1201) */}
         <div
           ref={textRef}
           className="relative z-10 text-center max-w-3xl pointer-events-none will-change-transform"
           style={{
-            transform: `translate3d(${pointer.x * 10}px, ${pointer.y * 8}px, 0)`,
+            transform: `translate3d(${pointer.x * 8}px, ${pointer.y * 6}px, 0)`,
             transition: "transform 0.35s ease-out",
           }}
         >
-          <p className="mb-4 text-[12px] md:text-[13px] uppercase tracking-[0.14em] text-[#FFF0CA]/65 h-5">
-            {activeCaption || "Curated Interiors & Vintage Objects"}
-          </p>
-          <h2 className="text-[42px] sm:text-[68px] md:text-[98px] font-normal leading-[0.95] tracking-[-0.025em] text-[#FFF0CA] drop-shadow-[0_12px_40px_rgba(14,18,1,0.9)]">
+          <h2 className="text-[42px] sm:text-[64px] md:text-[88px] font-normal leading-[1.0] tracking-[-0.025em] text-[#FFF0CA]">
             {copy.tunnel_line_1}
             <br />
-            <span className="font-display text-[#FFF0CA]">
-              {copy.tunnel_line_2}
-            </span>
+            {copy.tunnel_line_2}
           </h2>
         </div>
       </div>
