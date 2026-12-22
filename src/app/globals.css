@@ -1,26 +1,261 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Lay Grotesk";
+  src: url("https://framerusercontent.com/assets/eegZ1ZoVjnHyJtxDMTEhJ2Bhf4.woff2")
+    format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "EL PACRE";
+  src: url("https://framerusercontent.com/assets/borEE9veyD0zs6Cs5ThKJI0LcKU.woff2")
+    format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-bg-dark: #0E1201;
+  --color-text-light: #FFF0CA;
+  --color-btn-fill: #343520;
+  --color-accent-terracotta: #BC6F45;
+  --color-cream-muted: rgba(255, 240, 202, 0.45);
+  --color-cream-dim: rgba(255, 240, 202, 0.18);
+  --color-dark-muted: rgba(14, 18, 1, 0.65);
+  --casa-ease: cubic-bezier(0, 0.75, 0.25, 0.98);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg-dark: var(--color-bg-dark);
+  --color-text-light: var(--color-text-light);
+  --color-btn-fill: var(--color-btn-fill);
+  --color-accent-terracotta: var(--color-accent-terracotta);
+  --font-display: "EL PACRE", var(--font-display-serif), Georgia, serif;
+  --font-sans: "Lay Grotesk", var(--font-grotesk), var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-inter), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background-color: #0E1201;
+  color: #FFF0CA;
+  scroll-behavior: auto;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #0E1201;
+  color: #FFF0CA;
+  font-family: "Lay Grotesk", var(--font-grotesk), var(--font-inter), system-ui, sans-serif;
+  font-feature-settings: "blwf" on, "cv03" on, "cv04" on, "cv09" on, "cv11" on;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Accessible skip link */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 100;
+  background: #FFF0CA;
+  color: #0E1201;
+  padding: 0.75rem 1.25rem;
+  border-radius: 2px;
+  font-size: 0.875rem;
+  font-weight: 400;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 1rem;
+  outline: 3px solid #BC6F45;
+  outline-offset: 2px;
+}
+
+/* High-contrast keyboard focus rings */
+:where(a:any-link, button, input, select, textarea):focus-visible {
+  outline: 2px solid #FFF0CA;
+  outline-offset: 3px;
+}
+
+.surface-cream :where(a:any-link, button, input, select, textarea):focus-visible {
+  outline: 2px solid #0E1201;
+  outline-offset: 3px;
+}
+
+@layer components {
+  /* Casa Momo Rolling-Label Character Wave (0.55s cubic-bezier(0, 0.75, 0.25, 0.98)) */
+  .wave-btn-char {
+    display: inline-block;
+    position: relative;
+    overflow: hidden;
+    line-height: 1.2;
+  }
+
+  .wave-btn-char-inner {
+    display: inline-block;
+    transition: transform 0.55s var(--casa-ease);
+    transition-delay: calc(var(--char-index, 0) * 18ms);
+  }
+
+  /* Double diagonal arrow (12x12 overflow clip) */
+  .casa-arrow-box {
+    position: relative;
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  .casa-arrow-primary,
+  .casa-arrow-secondary {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.55s var(--casa-ease);
+  }
+
+  .casa-arrow-primary {
+    transform: translate3d(0, 0, 0);
+  }
+
+  .casa-arrow-secondary {
+    transform: translate3d(-12px, 12px, 0);
+  }
+
+  /* 2-layer vertical link roll */
+  .roll-link {
+    display: inline-flex;
+    overflow: hidden;
+    position: relative;
+    line-height: 1.2;
+  }
+
+  .roll-link-track {
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.55s var(--casa-ease);
+  }
+}
+
+@media (hover: hover) {
+  .wave-btn:hover .wave-btn-char-inner,
+  .wave-btn:focus-visible .wave-btn-char-inner {
+    transform: translateY(-100%);
+  }
+
+  .wave-btn:hover .casa-arrow-primary,
+  .wave-btn:focus-visible .casa-arrow-primary {
+    transform: translate3d(12px, -12px, 0);
+  }
+
+  .wave-btn:hover .casa-arrow-secondary,
+  .wave-btn:focus-visible .casa-arrow-secondary {
+    transform: translate3d(0, 0, 0);
+  }
+
+  .roll-link:hover .roll-link-track,
+  .roll-link:focus-visible .roll-link-track {
+    transform: translateY(-50%);
+  }
+}
+
+/* Sticky Check Availability pulse (2.55s) */
+@keyframes casa-pulse {
+  0% {
+    box-shadow: 0 0 0 -1px rgba(255, 240, 202, 0.82);
+  }
+  100% {
+    box-shadow: 0 0 0 16px rgba(255, 240, 202, 0);
+  }
+}
+
+.casa-pulse-ring {
+  animation: casa-pulse 2.55s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Scroll hint bobbing */
+@keyframes casa-scroll-hint {
+  0%,
+  100% {
+    transform: translateY(-1.5px);
+  }
+  50% {
+    transform: translateY(3px);
+  }
+}
+
+.casa-scroll-hint {
+  animation: casa-scroll-hint 2.2s ease-in-out infinite;
+}
+
+/* Continuous horizontal marquees */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 48s linear infinite;
+}
+
+.marquee-track:hover,
+.marquee-track[data-paused="true"] {
+  animation-play-state: paused;
+}
+
+.marquee-track-fast {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 26s linear infinite;
+}
+
+.marquee-track-footer {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wave-btn-char-inner,
+  .casa-arrow-primary,
+  .casa-arrow-secondary,
+  .roll-link-track {
+    transition-duration: 0.01ms !important;
+  }
+  .casa-pulse-ring,
+  .casa-scroll-hint {
+    animation: none !important;
+  }
+  .marquee-track,
+  .marquee-track-fast,
+  .marquee-track-footer {
+    animation: none;
+    overflow-x: auto;
+    width: 100%;
+  }
+}
+
+/* Native dialog top-layer overscroll containment */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(14, 18, 1, 0.78);
+  backdrop-filter: blur(6px);
 }
