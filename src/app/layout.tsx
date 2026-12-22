@@ -47,8 +47,9 @@ export default function RootLayout({
           Skip to main content
         </a>
         <CursorFollower />
-        <RouteTransition />
-        <LenisProvider>{children}</LenisProvider>
+        <LenisProvider>
+          <RouteTransition>{children}</RouteTransition>
+        </LenisProvider>
       </body>
     </html>
   );

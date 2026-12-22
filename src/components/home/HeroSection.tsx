@@ -137,7 +137,7 @@ export function HeroSection({
       ref={sectionRef}
       className="relative h-[100svh] min-h-[640px] w-full overflow-hidden bg-[#0E1201]"
     >
-      {/* Connected Loading Hairline & Percentage Bar (while assets/fonts/video prepare) */}
+      {/* Connected Centered Loading Hairline & Percentage Bar */}
       <AnimatePresence>
         {introPhase === "loading" && (
           <motion.div
@@ -146,17 +146,18 @@ export function HeroSection({
             initial={{ opacity: 1 }}
             exit={{
               opacity: 0,
+              scale: 0.96,
               transition: { duration: 0.45, ease: [0, 0.75, 0.25, 0.98] },
             }}
-            className="pointer-events-none absolute inset-x-0 bottom-10 z-30 flex flex-col items-center gap-3 px-6"
+            className="pointer-events-none absolute inset-0 z-30 flex flex-col items-center justify-center gap-3.5 px-6"
           >
-            <div className="w-44 h-[1px] bg-[#FFF0CA]/20 overflow-hidden">
+            <div className="w-48 md:w-56 h-[1px] bg-[#FFF0CA]/20 overflow-hidden">
               <div
                 className="h-full bg-[#FFF0CA] transition-all duration-150 ease-out"
                 style={{ width: `${progress}%` }}
               />
             </div>
-            <span className="text-[12px] tracking-[0.14em] uppercase text-[#FFF0CA]/65 tabular-nums">
+            <span className="text-[12px] tracking-[0.16em] uppercase text-[#FFF0CA]/75 tabular-nums">
               {progress}% · Mumbai
             </span>
           </motion.div>

@@ -4,10 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 
-export function RouteTransition() {
+export function RouteTransition({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const isFirstRender = useRef(true);
-  const [transitioning, setTransitioning] = useState(false);
+  const [curtainOpen, setCurtainOpen] = useState(false);
 
   useEffect(() => {
     if (isFirstRender.current) {
@@ -17,8 +17,11 @@ export function RouteTransition() {
     if (pathname?.startsWith("/admin")) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const startTimer = window.setTimeout(() => setTransitioning(true), 0);
-    const endTimer = window.setTimeout(() => setTransitioning(false), 360);
+    window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+
+    const startTimer = window.setTimeout(() => setCurtainOpen(true), 0);
+    const endTimer = window.setTimeout(() => setCurtainOpen(false), 480);
+
     return () => {
       window.clearTimeout(startTimer);
       window.clearTimeout(endTimer);
@@ -26,21 +29,34 @@ export function RouteTransition() {
   }, [pathname]);
 
   return (
-    <AnimatePresence>
-      {transitioning && (
-        <motion.div
-          aria-hidden="true"
-          initial={{ opacity: 0.9 }}
-          animate={{ opacity: 0 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.38, ease: [0, 0.75, 0.25, 0.98] }}
-          className="pointer-events-none fixed inset-0 z-[68] flex items-center justify-center bg-[#0E1201]"
-        >
-          <span className="font-display text-[32px] tracking-[0.06em] text-[#FFF0CA]/80">
-            AURA NEST
-          </span>
-        </motion.div>
-      )}
-    </AnimatePresence>
+    <>
+      <AnimatePresence>
+        {curtainOpen && (
+          <motion.div
+            aria-hidden="true"
+            initial={{ clipPath: "inset(0% 0% 0% 0%)", opacity: 1 }}
+            animate={{ clipPath: "inset(0% 0% 0% 0%)", opacity: 1 }}
+            exit={{
+              clipPath: "inset(0% 0% 100% 0%)",
+              opacity: 0.9,
+              transition: { duration: 0.55, ease: [0.76, 0, 0.24, 1] },
+            }}
+            className="pointer-events-none fixed inset-0 z-[68] flex flex-col items-center justify-center gap-3 bg-[#0E1201]"
+          >
+            <motion.span
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.25, ease: [0, 0.75, 0.25, 0.98] }}
+              className="font-display text-[38px] md:text-[52px] tracking-[0.04em] text-[#FFF0CA]"
+            >
+              AURA NEST
+            </motion.span>
+            <div className="w-24 h-[1px] bg-[#FFF0CA]/30" />
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {children}
+    </>
   );
 }
