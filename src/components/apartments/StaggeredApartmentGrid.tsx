@@ -88,6 +88,7 @@ export function StaggeredApartmentGrid({
               >
                 <ApartmentCard
                   room={room}
+                  priority={index < 2}
                   aspectClass={
                     isRightCol ? "aspect-[666/486]" : "aspect-[666/708]"
                   }

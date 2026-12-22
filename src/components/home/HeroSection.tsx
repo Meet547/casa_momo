@@ -44,7 +44,7 @@ export function HeroSection({
     let cancelled = false;
     let fontsReady = false;
     let videoReady = false;
-    const minDoneAt = Date.now() + 900;
+    const minDoneAt = Date.now() + 450;
 
     const finishLoading = () => {
       if (cancelled) return;
@@ -55,17 +55,17 @@ export function HeroSection({
         setIntroPhase("portal");
         window.setTimeout(() => {
           if (!cancelled) setIntroPhase("done");
-        }, 1150);
+        }, 850);
       }, wait);
     };
 
     const tick = window.setInterval(() => {
       setProgress((prev) => {
-        const cap = fontsReady && videoReady ? 99 : fontsReady ? 82 : 64;
+        const cap = fontsReady && videoReady ? 99 : fontsReady ? 85 : 68;
         if (prev >= cap) return prev;
-        return Math.min(cap, prev + 7);
+        return Math.min(cap, prev + 11);
       });
-    }, 80);
+    }, 60);
 
     document.fonts.ready.then(() => {
       fontsReady = true;
@@ -90,7 +90,7 @@ export function HeroSection({
       fontsReady = true;
       videoReady = true;
       finishLoading();
-    }, 2200);
+    }, 1250);
 
     return () => {
       cancelled = true;
@@ -184,7 +184,7 @@ export function HeroSection({
                 scale: 1.18,
               }
         }
-        transition={{ duration: 1.25, ease: [0.16, 1, 0.3, 1] }}
+        transition={{ duration: 0.95, ease: [0.16, 1, 0.3, 1] }}
         className="absolute inset-0 will-change-[clip-path,transform,opacity]"
       >
         <div ref={videoWrapRef} className="h-full w-full will-change-transform">

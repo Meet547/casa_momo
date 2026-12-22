@@ -39,6 +39,10 @@
   --font-mono: var(--font-inter), ui-monospace, monospace;
 }
 
+@view-transition {
+  navigation: auto;
+}
+
 html {
   background-color: #0E1201;
   color: #FFF0CA;

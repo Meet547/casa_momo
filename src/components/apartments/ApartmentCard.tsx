@@ -12,11 +12,13 @@ gsap.registerPlugin(ScrollTrigger);
 interface ApartmentCardProps {
   room: Room;
   aspectClass?: string;
+  priority?: boolean;
 }
 
 export function ApartmentCard({
   room,
   aspectClass = "aspect-[666/708]",
+  priority = false,
 }: ApartmentCardProps) {
   const cardRef = useRef<HTMLElement>(null);
   const parallaxRef = useRef<HTMLDivElement>(null);
@@ -101,12 +103,14 @@ export function ApartmentCard({
         >
           <div
             ref={parallaxRef}
-            className="absolute inset-x-0 -top-[8%] h-[116%] will-change-transform"
+            className="absolute inset-x-0 -top-[8%] h-[116%] transform-gpu will-change-transform"
           >
             <Image
               src={room.cover_image_url}
               alt={`${room.name} interior in ${room.location_label}`}
               fill
+              priority={priority}
+              loading={priority ? "eager" : "lazy"}
               sizes="(max-width: 768px) 100vw, 48vw"
               unoptimized={room.cover_image_url.startsWith("/uploads/")}
               className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
