@@ -3,7 +3,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 
 export const metadata: Metadata = {
-  title: "Terms & Conditions | Casa Momo Graz",
+  title: "Terms & Conditions | Aura Nest Graz",
 };
 
 export default function TermsPage() {
@@ -48,7 +48,7 @@ export default function TermsPage() {
               House Quiet &amp; Care
             </h2>
             <p>
-              All Casa Momo residences are non-smoking inside. Out of respect for
+              All Aura Nest residences are non-smoking inside. Out of respect for
               neighbors in historic Graz townhouses, quiet hours apply from
               22:00 to 07:00, and parties or commercial events are not permitted.
             </p>

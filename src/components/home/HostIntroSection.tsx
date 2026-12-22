@@ -20,7 +20,7 @@ export function HostIntroSection({
           <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[2px] bg-[#1a1f05]">
             <Image
               src={src}
-              alt="Moritz, host of Casa Momo in Graz"
+              alt="Moritz, host of Aura Nest in Graz"
               fill
               sizes="(max-width: 768px) 100vw, 40vw"
               unoptimized={src.startsWith("/uploads/")}

@@ -60,7 +60,7 @@ export function BookingExperience({
       city_tax_eur: 15,
       total_eur: room.nightly_rate_eur * 3 + 65 + 15,
       available: true,
-      pms_provider: "Casa Momo Direct",
+      pms_provider: "Aura Nest Direct",
     }))
   );
 
@@ -236,7 +236,7 @@ export function BookingExperience({
               No single apartment fits {guests} guests with these filters.
             </p>
             <p className="mt-2 text-[14px] text-[#FFF0CA]/65">
-              Adjust your guest count or reach out directly at office@casamomo.at
+              Adjust your guest count or reach out directly at office@auranest.at
               to book neighboring suites.
             </p>
           </div>

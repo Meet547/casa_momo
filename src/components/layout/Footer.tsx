@@ -92,7 +92,7 @@ export async function Footer() {
         </div>
       </div>
 
-      {/* Monumental Continuous Horizontal Scrolling CASA MOMO EL PACRE Wordmark Marquee */}
+      {/* Monumental Continuous Horizontal Scrolling AURA NEST EL PACRE Wordmark Marquee */}
       <div
         aria-hidden="true"
         className="w-full py-8 md:py-12 select-none overflow-hidden"
@@ -103,8 +103,8 @@ export async function Footer() {
               key={idx}
               className="flex items-baseline gap-10 md:gap-16 shrink-0 font-display text-[#FFF0CA] leading-[0.86] tracking-[-0.02em] text-[130px] sm:text-[200px] md:text-[290px]"
             >
-              <span>CASA</span>
-              <span>MOMO</span>
+              <span>AURA</span>
+              <span>NEST</span>
             </div>
           ))}
         </div>

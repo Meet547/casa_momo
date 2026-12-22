@@ -23,10 +23,10 @@ export async function generateMetadata({
   const { slug } = await params;
   const room = await getRoomBySlug(slug);
   if (!room) {
-    return { title: "Apartment Not Found | Casa Momo" };
+    return { title: "Apartment Not Found | Aura Nest" };
   }
   return {
-    title: `${room.name} | Casa Momo Graz`,
+    title: `${room.name} | Aura Nest Graz`,
     description: room.short_description,
   };
 }

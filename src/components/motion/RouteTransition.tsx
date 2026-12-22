@@ -37,7 +37,7 @@ export function RouteTransition() {
           className="pointer-events-none fixed inset-0 z-[68] flex items-center justify-center bg-[#0E1201]"
         >
           <span className="font-display text-[32px] tracking-[0.06em] text-[#FFF0CA]/80">
-            CASA MOMO
+            AURA NEST
           </span>
         </motion.div>
       )}

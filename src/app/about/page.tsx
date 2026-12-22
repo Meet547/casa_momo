@@ -8,9 +8,9 @@ import { LocationIntroSection } from "@/components/home/LocationIntroSection";
 import { getSiteCopy, getSiteMediaMap } from "@/lib/hotel-data";
 
 export const metadata: Metadata = {
-  title: "About | Casa Momo Graz",
+  title: "About | Aura Nest Graz",
   description:
-    "Meet Moritz and discover the design, warmth, and vintage philosophy behind Casa Momo in Graz.",
+    "Meet Moritz and discover the design, warmth, and vintage philosophy behind Aura Nest in Graz.",
 };
 
 export default async function AboutPage() {
@@ -24,7 +24,7 @@ export default async function AboutPage() {
       <main id="main-content" tabIndex={-1} className="pt-28 md:pt-36">
         <section className="mx-auto max-w-[1440px] px-5 md:px-10 pb-8">
           <p className="mb-3 text-[13px] uppercase tracking-[0.08em] text-[#FFF0CA]/45">
-            About Casa Momo
+            About Aura Nest
           </p>
           <h1 className="max-w-4xl text-[36px] md:text-[72px] font-normal leading-[1.0] tracking-[-0.025em] text-[#FFF0CA]">
             Quiet architecture, warm materials, and personal hospitality.

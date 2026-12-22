@@ -11,7 +11,7 @@ import {
 } from "@/lib/supabase/server";
 import { Review, Room, SiteCopy, SiteMediaSlot } from "@/types/hotel";
 
-const DEMO_ADMIN_COOKIE = "casa_momo_demo_admin";
+const DEMO_ADMIN_COOKIE = "aura_nest_demo_admin";
 
 async function requireAdminSession() {
   if (isSupabaseServerConfigured()) {
@@ -37,9 +37,9 @@ function invalidateHotelCache() {
 }
 
 export async function signInDemoAdmin(passcode: string) {
-  const expected = process.env.DEMO_ADMIN_PASSCODE || "casamomo";
+  const expected = process.env.DEMO_ADMIN_PASSCODE || "auranest";
   if (passcode.trim().toLowerCase() !== expected.toLowerCase()) {
-    return { ok: false, error: "Invalid studio passcode. Hint: casamomo" };
+    return { ok: false, error: "Invalid studio passcode. Hint: auranest" };
   }
   const cookieStore = await cookies();
   cookieStore.set(DEMO_ADMIN_COOKIE, "authenticated", {

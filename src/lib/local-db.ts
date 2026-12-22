@@ -4,7 +4,7 @@ import { DEFAULT_DATABASE, DEFAULT_SITE_COPY } from "@/data/seed";
 import { HotelDatabase } from "@/types/hotel";
 
 const DATA_DIR = path.join(process.cwd(), ".data");
-const DB_PATH = path.join(DATA_DIR, "casa-momo-db.json");
+const DB_PATH = path.join(DATA_DIR, "aura-nest-db.json");
 
 export async function readLocalDb(): Promise<HotelDatabase> {
   try {

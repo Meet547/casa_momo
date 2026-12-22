@@ -41,7 +41,7 @@ export async function GET(req: NextRequest) {
         city_tax_eur: cityTax,
         total_eur: subtotal + cleaningFee + cityTax,
         available: true,
-        pms_provider: process.env.SMOOBU_API_KEY ? "Smoobu Live" : "Casa Momo Direct",
+        pms_provider: process.env.SMOOBU_API_KEY ? "Smoobu Live" : "Aura Nest Direct",
       };
     });
 

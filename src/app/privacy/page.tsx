@@ -3,7 +3,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | Casa Momo Graz",
+  title: "Privacy Policy | Aura Nest Graz",
 };
 
 export default function PrivacyPage() {
@@ -52,7 +52,7 @@ export default function PrivacyPage() {
             <p>
               You have the right to access, rectify, erase, or restrict
               processing of your personal data at any time by writing to
-              office@casamomo.at.
+              office@auranest.at.
             </p>
           </section>
         </article>

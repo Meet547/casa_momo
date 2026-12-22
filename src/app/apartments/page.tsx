@@ -12,9 +12,9 @@ import {
 } from "@/lib/hotel-data";
 
 export const metadata: Metadata = {
-  title: "Apartments with Soul | Casa Momo Graz",
+  title: "Apartments with Soul | Aura Nest Graz",
   description:
-    "Explore all nine curated boutique apartments, lofts, garden suites, and urban studios by Casa Momo in Graz.",
+    "Explore all nine curated boutique apartments, lofts, garden suites, and urban studios by Aura Nest in Graz.",
 };
 
 export default async function ApartmentsPage() {

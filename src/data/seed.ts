@@ -5,12 +5,12 @@ export const DEFAULT_SITE_COPY: SiteCopy = {
   hero_cta_label: "Book Your Stay",
   manifesto_line_1: "Between quiet minimalism and warm coziness,",
   manifesto_line_2:
-    "Casa Momo is a sanctuary designed to feel less like a hotel, and more like home.",
+    "Aura Nest is a sanctuary designed to feel less like a hotel, and more like home.",
   tunnel_line_1: "Feel at Home.",
   tunnel_line_2: "Beautifully.",
   host_heading: "Hi, I'm Moritz",
   host_bio_1:
-    "With a background in hospitality and a deep love for architecture, I founded Casa Momo in 2021 to create places in Graz where I would genuinely love to wake up myself.",
+    "With a background in hospitality and a deep love for architecture, I founded Aura Nest in 2021 to create places in Graz where I would genuinely love to wake up myself.",
   host_bio_2:
     "Every lamp, linen sheet, and vintage timber chair is hand-picked across Styrian antique markets and European design studios—so you never feel like a temporary room number.",
   belief_line_1: "I believe a temporary home",
@@ -30,11 +30,11 @@ export const DEFAULT_SITE_COPY: SiteCopy = {
   reviews_airbnb_score: "4.91 ★",
   locations_heading: "Locations",
   locations_body:
-    "Morning espresso on Hauptplatz, Saturday farmers markets at Lendplatz, and quiet courtyard evenings under terracotta rooftops. All nine Casa Momo apartments sit within a ten-minute stroll of Graz's historic center.",
-  contact_email: "office@casamomo.at",
+    "Morning espresso on Hauptplatz, Saturday farmers markets at Lendplatz, and quiet courtyard evenings under terracotta rooftops. All nine Aura Nest apartments sit within a ten-minute stroll of Graz's historic center.",
+  contact_email: "office@auranest.at",
   contact_phone: "+43 664 1999605",
   contact_address: "Schlögelgasse 12 · 8010 Graz, Austria",
-  footer_copyright: "©2026 Casa Momo",
+  footer_copyright: "©2026 Aura Nest",
   instagram_url: "https://www.instagram.com/",
   linkedin_url: "https://www.linkedin.com/",
 };
@@ -78,7 +78,7 @@ export const DEFAULT_SITE_MEDIA: SiteMediaSlot[] = [
     url: "/media/host-portrait.png",
     focal_point: "50% 25%",
     recommended_ratio: "3:4",
-    caption: "Moritz · Host at Casa Momo",
+    caption: "Moritz · Host at Aura Nest",
   },
   {
     slot_key: "tunnel_cutouts",

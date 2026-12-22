@@ -1,4 +1,4 @@
--- Casa Momo — Supabase PostgreSQL Schema & Storage Setup
+-- Aura Nest — Supabase PostgreSQL Schema & Storage Setup
 -- Run this in your Supabase SQL Editor to provision tables, RLS policies, and the storage bucket.
 
 -- 1. Fixed media slots across Homepage, About, and Contact

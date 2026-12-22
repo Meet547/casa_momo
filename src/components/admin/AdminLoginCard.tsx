@@ -15,7 +15,7 @@ export function AdminLoginCard({
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [passcode, setPasscode] = useState("casamomo");
+  const [passcode, setPasscode] = useState("auranest");
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
@@ -68,7 +68,7 @@ export function AdminLoginCard({
 
         <div>
           <p className="text-[12px] uppercase tracking-[0.08em] text-[#BC6F45]">
-            Casa Momo Studio
+            Aura Nest Studio
           </p>
           <h1 className="mt-1 text-[28px] font-normal text-[#FFF0CA]">
             Owner Media Dashboard
@@ -76,7 +76,7 @@ export function AdminLoginCard({
           <p className="mt-2 text-[14px] leading-[1.5] text-[#FFF0CA]/65">
             {supabaseEnabled
               ? "Sign in with your Supabase administrator account to manage room photos, focal points, and reviews."
-              : "Running in local JSON storage mode. Enter the studio passcode (default: casamomo) to edit live site media."}
+              : "Running in local JSON storage mode. Enter the studio passcode (default: auranest) to edit live site media."}
           </p>
         </div>
 

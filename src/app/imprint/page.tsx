@@ -3,7 +3,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 
 export const metadata: Metadata = {
-  title: "Imprint | Casa Momo Graz",
+  title: "Imprint | Aura Nest Graz",
 };
 
 export default function ImprintPage() {
@@ -23,11 +23,11 @@ export default function ImprintPage() {
 
           <section className="space-y-2 text-[15px] leading-[1.6] text-[#FFF0CA]/80">
             <h2 className="text-[20px] font-normal text-[#FFF0CA]">
-              Casa Momo Boutique Residences e.U.
+              Aura Nest Boutique Residences e.U.
             </h2>
             <p>Owner: Moritz K.</p>
             <p>Schlögelgasse 12, 8010 Graz, Austria</p>
-            <p>Email: office@casamomo.at · Phone: +43 664 123 4567</p>
+            <p>Email: office@auranest.at · Phone: +43 664 1999605</p>
             <p>Commercial Register: Landesgericht für ZRS Graz</p>
             <p>VAT ID: ATU00000000 · Supervisory Authority: Magistrat der Stadt Graz</p>
           </section>
@@ -39,7 +39,7 @@ export default function ImprintPage() {
             <p>
               Consumers have the option to submit complaints to the EU&apos;s
               online dispute resolution platform (ec.europa.eu/consumers/odr).
-              You can also address any complaint directly to office@casamomo.at.
+              You can also address any complaint directly to office@auranest.at.
             </p>
           </section>
         </article>

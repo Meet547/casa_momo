@@ -142,7 +142,7 @@ export function HeroSection({
         {introPhase === "loading" && (
           <motion.div
             role="status"
-            aria-label="Loading Casa Momo experience"
+            aria-label="Loading Aura Nest experience"
             initial={{ opacity: 1 }}
             exit={{
               opacity: 0,
@@ -207,7 +207,7 @@ export function HeroSection({
         />
       </motion.div>
 
-      {/* Split Diagonal EL PACRE Serif CASA / MOMO Wordmark + Bottom-Left H1 & CTA */}
+      {/* Split Diagonal EL PACRE Serif AURA / NEST Wordmark + Bottom-Left H1 & CTA */}
       <div className="relative z-10 mx-auto flex h-full max-w-[1440px] flex-col justify-between px-5 pt-16 pb-8 md:px-12 md:pt-8 md:pb-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -219,7 +219,7 @@ export function HeroSection({
             aria-hidden="true"
             className="block font-display text-[#FFF0CA] leading-[0.88] tracking-[-0.02em] text-[max(12.2vw,62px)]"
           >
-            CASA
+            AURA
           </span>
         </motion.div>
 
@@ -252,7 +252,7 @@ export function HeroSection({
               aria-hidden="true"
               className="block font-display text-[#FFF0CA] leading-[0.88] tracking-[-0.02em] text-[max(12.2vw,62px)] text-right"
             >
-              MOMO
+              NEST
             </span>
           </motion.div>
         </div>

@@ -7,9 +7,9 @@ import { WaveButton } from "@/components/ui/WaveButton";
 import { getSiteCopy, getSiteMediaMap } from "@/lib/hotel-data";
 
 export const metadata: Metadata = {
-  title: "Contact | Casa Momo Graz",
+  title: "Contact | Aura Nest Graz",
   description:
-    "Get in touch with Moritz at Casa Momo for direct stay inquiries, long-term stays, or local Graz tips.",
+    "Get in touch with Moritz at Aura Nest for direct stay inquiries, long-term stays, or local Graz tips.",
 };
 
 export default async function ContactPage() {

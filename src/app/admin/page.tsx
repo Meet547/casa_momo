@@ -10,7 +10,7 @@ import {
 } from "@/lib/supabase/server";
 
 export const metadata: Metadata = {
-  title: "Owner Media Studio | Casa Momo",
+  title: "Owner Media Studio | Aura Nest",
   robots: { index: false, follow: false },
 };
 
@@ -27,7 +27,7 @@ async function AdminGate() {
   } else {
     const cookieStore = await cookies();
     isAuthenticated =
-      cookieStore.get("casa_momo_demo_admin")?.value === "authenticated";
+      cookieStore.get("aura_nest_demo_admin")?.value === "authenticated";
   }
 
   if (!isAuthenticated) {
@@ -45,7 +45,7 @@ export default function AdminPage() {
     <Suspense
       fallback={
         <div className="min-h-screen bg-[#0E1201] flex items-center justify-center text-[#FFF0CA]/60">
-          Loading Casa Momo Studio...
+          Loading Aura Nest Studio...
         </div>
       }
     >

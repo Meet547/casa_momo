@@ -318,7 +318,7 @@ export function AdminDashboardClient({
         <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-4 px-5 py-4 md:px-10">
           <div className="flex items-center gap-4">
             <span className="font-display text-[28px] tracking-[0.02em] text-[#FFF0CA]">
-              CASA MOMO
+              AURA NEST
             </span>
             <span className="rounded-[2px] border border-[#FFF0CA]/20 bg-[#151A03] px-3 py-1 text-[11px] uppercase tracking-[0.08em] text-[#BC6F45]">
               CMS Studio · {supabaseEnabled ? "Supabase Live" : "Local Store"}
@@ -1022,7 +1022,7 @@ export function AdminDashboardClient({
               <div className="overflow-hidden rounded-[6px] border border-[#FFF0CA]/20 bg-[#0E1201]">
                 <iframe
                   key={`${previewRoute}-${previewNonce}`}
-                  title="Live Casa Momo Website Preview"
+                  title="Live Aura Nest Website Preview"
                   src={previewRoute}
                   className="h-[680px] w-full"
                 />

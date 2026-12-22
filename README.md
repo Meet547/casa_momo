@@ -1,4 +1,4 @@
-# Casa Momo — Boutique Hotel Website & CMS Studio
+# Aura Nest — Boutique Hotel Website & CMS Studio
 
 A minimalist luxury boutique residence website and full-featured **Text + Image CMS Studio** (`/admin`) built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, **Lenis**, **GSAP ScrollTrigger**, **Framer Motion**, and **Supabase** (with automatic local JSON storage fallback so it runs immediately out of the box).
 
@@ -7,7 +7,7 @@ A minimalist luxury boutique residence website and full-featured **Text + Image 
 ## Screenshots
 
 ### Hero & Connected Loading Reveal
-![Casa Momo Hero](docs/screenshots/hero.png)
+![Aura Nest Hero](docs/screenshots/hero.png)
 
 ### Interactive 3D Tunnel Parallax (`Feel at Home. Beautifully.`)
 ![Tunnel Parallax Section](docs/screenshots/tunnel.png)
@@ -45,5 +45,5 @@ npm run dev
 ```
 
 - **Public Site:** `http://localhost:3000`
-- **Owner CMS Studio:** `http://localhost:3000/admin` (local studio passcode: `casamomo`)
-- **Supabase (Optional):** Copy `.env.example` to `.env.local`, add your Supabase keys, and run `supabase/schema.sql` in your Supabase SQL Editor. Without `.env.local`, all edits persist cleanly to `.data/casa-momo-db.json` and `public/uploads/`.
+- **Owner CMS Studio:** `http://localhost:3000/admin` (local studio passcode: `auranest`)
+- **Supabase (Optional):** Copy `.env.example` to `.env.local`, add your Supabase keys, and run `supabase/schema.sql` in your Supabase SQL Editor. Without `.env.local`, all edits persist cleanly to `.data/aura-nest-db.json` and `public/uploads/`.

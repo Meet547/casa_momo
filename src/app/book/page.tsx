@@ -6,9 +6,9 @@ import { BookingExperience } from "@/components/booking/BookingExperience";
 import { getPublishedRooms } from "@/lib/hotel-data";
 
 export const metadata: Metadata = {
-  title: "Book Your Stay | Casa Momo Graz",
+  title: "Book Your Stay | Aura Nest Graz",
   description:
-    "Check live availability and reserve your boutique apartment directly with Casa Momo in Graz.",
+    "Check live availability and reserve your boutique apartment directly with Aura Nest in Graz.",
 };
 
 async function BookingLoader({

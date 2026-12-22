@@ -59,7 +59,7 @@ export function Navbar({
               : "opacity-100"
           }`}
         >
-          CASA MOMO
+          AURA NEST
         </Link>
 
         <nav
