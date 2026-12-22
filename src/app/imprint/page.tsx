@@ -3,18 +3,18 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 
 export const metadata: Metadata = {
-  title: "Imprint | Aura Nest Graz",
+  title: "Imprint | Aura Nest Mumbai",
 };
 
 export default function ImprintPage() {
   return (
     <>
       <Navbar />
-      <main id="main-content" tabIndex={-1} className="pt-32 pb-28 px-5 md:px-10">
+      <main id="main-content" tabIndex={-1} className="pt-36 pb-28 px-5 md:px-10">
         <article className="mx-auto max-w-3xl space-y-8 text-[#FFF0CA]">
           <header className="border-b border-[#FFF0CA]/15 pb-6">
             <p className="text-[13px] uppercase tracking-[0.08em] text-[#FFF0CA]/45 mb-2">
-              Legal Notice (ECG / MedienG)
+              Corporate &amp; Legal Notice
             </p>
             <h1 className="text-[36px] md:text-[54px] font-normal leading-[1.05]">
               Imprint
@@ -23,23 +23,22 @@ export default function ImprintPage() {
 
           <section className="space-y-2 text-[15px] leading-[1.6] text-[#FFF0CA]/80">
             <h2 className="text-[20px] font-normal text-[#FFF0CA]">
-              Aura Nest Boutique Residences e.U.
+              Aura Nest Boutique Residences Pvt. Ltd.
             </h2>
-            <p>Owner: Moritz K.</p>
-            <p>Schlögelgasse 12, 8010 Graz, Austria</p>
-            <p>Email: office@auranest.at · Phone: +43 664 1999605</p>
-            <p>Commercial Register: Landesgericht für ZRS Graz</p>
-            <p>VAT ID: ATU00000000 · Supervisory Authority: Magistrat der Stadt Graz</p>
+            <p>Founder &amp; Host: Kabir Sharma</p>
+            <p>14 Rope Walk Lane, Kala Ghoda, Fort, Mumbai 400001, India</p>
+            <p>Email: office@auranest.in · Phone: +91 98204 51920</p>
+            <p>Jurisdiction: Mumbai, Maharashtra</p>
+            <p>GSTIN: 27AAACA0000A1Z5</p>
           </section>
 
           <section className="space-y-2 text-[15px] leading-[1.6] text-[#FFF0CA]/75">
             <h2 className="text-[20px] font-normal text-[#FFF0CA]">
-              Dispute Resolution
+              Guest Support &amp; Grievances
             </h2>
             <p>
-              Consumers have the option to submit complaints to the EU&apos;s
-              online dispute resolution platform (ec.europa.eu/consumers/odr).
-              You can also address any complaint directly to office@auranest.at.
+              For any booking or residence assistance, please reach out directly
+              to office@auranest.in or call +91 98204 51920.
             </p>
           </section>
         </article>

@@ -18,13 +18,12 @@ export async function GET(req: NextRequest) {
     }
   }
 
-  // Filter rooms that fit guest capacity and compute live quote
   const available = rooms
     .filter((room) => room.max_guests >= guests)
     .map((room) => {
-      const subtotal = room.nightly_rate_eur * nights;
-      const cleaningFee = 65;
-      const cityTax = Math.round(nights * guests * 2.5);
+      const subtotal = room.nightly_rate_inr * nights;
+      const cleaningFee = 1500;
+      const gst = Math.round(subtotal * 0.12);
       return {
         slug: room.slug,
         name: room.name,
@@ -33,13 +32,14 @@ export async function GET(req: NextRequest) {
         max_guests: room.max_guests,
         has_parking: room.has_parking,
         location_label: room.location_label,
+        short_description: room.short_description,
         cover_image_url: room.cover_image_url,
         cover_focal_point: room.cover_focal_point,
-        nightly_rate_eur: room.nightly_rate_eur,
+        nightly_rate_inr: room.nightly_rate_inr,
         nights,
-        cleaning_fee_eur: cleaningFee,
-        city_tax_eur: cityTax,
-        total_eur: subtotal + cleaningFee + cityTax,
+        cleaning_fee_inr: cleaningFee,
+        gst_inr: gst,
+        total_inr: subtotal + cleaningFee + gst,
         available: true,
         pms_provider: process.env.SMOOBU_API_KEY ? "Smoobu Live" : "Aura Nest Direct",
       };
@@ -66,7 +66,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const confirmationCode = `CM-${Math.random()
+    const confirmationCode = `AN-${Math.random()
       .toString(36)
       .substring(2, 7)
       .toUpperCase()}`;
@@ -79,7 +79,7 @@ export async function POST(req: NextRequest) {
       departure,
       guests,
       message:
-        "Reservation hold confirmed. In production, this redirects to Stripe Checkout or your Smoobu booking engine.",
+        "Reservation hold confirmed. Our Mumbai concierge will send check-in details and UPI / Razorpay / Stripe payment link shortly.",
     });
   } catch {
     return NextResponse.json(

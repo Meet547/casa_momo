@@ -8,9 +8,9 @@ import { LocationIntroSection } from "@/components/home/LocationIntroSection";
 import { getSiteCopy, getSiteMediaMap } from "@/lib/hotel-data";
 
 export const metadata: Metadata = {
-  title: "About | Aura Nest Graz",
+  title: "About | Aura Nest Mumbai",
   description:
-    "Meet Moritz and discover the design, warmth, and vintage philosophy behind Aura Nest in Graz.",
+    "Meet Kabir and discover the design, warmth, and vintage philosophy behind Aura Nest in Mumbai.",
 };
 
 export default async function AboutPage() {
@@ -21,7 +21,7 @@ export default async function AboutPage() {
   return (
     <>
       <Navbar ctaLabel="Book Now" ctaHref="/book" />
-      <main id="main-content" tabIndex={-1} className="pt-28 md:pt-36">
+      <main id="main-content" tabIndex={-1} className="pt-32 md:pt-40">
         <section className="mx-auto max-w-[1440px] px-5 md:px-10 pb-8">
           <p className="mb-3 text-[13px] uppercase tracking-[0.08em] text-[#FFF0CA]/45">
             About Aura Nest

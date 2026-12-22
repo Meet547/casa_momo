@@ -12,9 +12,9 @@ import {
 } from "@/lib/hotel-data";
 
 export const metadata: Metadata = {
-  title: "Apartments with Soul | Aura Nest Graz",
+  title: "Apartments with Soul | Aura Nest Mumbai",
   description:
-    "Explore all nine curated boutique apartments, lofts, garden suites, and urban studios by Aura Nest in Graz.",
+    "Explore all nine curated boutique apartments, lofts, garden suites, and urban studios by Aura Nest in Mumbai.",
 };
 
 export default async function ApartmentsPage() {
@@ -28,10 +28,10 @@ export default async function ApartmentsPage() {
   return (
     <>
       <Navbar ctaLabel="Book Now" ctaHref="/book" />
-      <main id="main-content" tabIndex={-1} className="pt-28 md:pt-36">
+      <main id="main-content" tabIndex={-1} className="pt-32 md:pt-40">
         <section className="mx-auto max-w-[1440px] px-5 md:px-10 pb-8">
           <p className="mb-3 text-[13px] uppercase tracking-[0.08em] text-[#FFF0CA]/45">
-            9 Curated Stays · Graz
+            9 Curated Stays · Mumbai
           </p>
           <h1 className="text-[36px] md:text-[72px] font-normal leading-[1.0] tracking-[-0.025em] text-[#FFF0CA]">
             Apartments with Soul

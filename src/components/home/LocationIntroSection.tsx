@@ -90,7 +90,7 @@ export function LocationIntroSection({
             >
               <Image
                 src={src}
-                alt="Historic Graz Old Town building facade"
+                alt="Historic Mumbai heritage building facade"
                 fill
                 sizes="(max-width: 768px) 100vw, 48vw"
                 unoptimized={src.startsWith("/uploads/")}

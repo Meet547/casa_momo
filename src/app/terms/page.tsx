@@ -3,14 +3,14 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 
 export const metadata: Metadata = {
-  title: "Terms & Conditions | Aura Nest Graz",
+  title: "Terms & Conditions | Aura Nest Mumbai",
 };
 
 export default function TermsPage() {
   return (
     <>
       <Navbar />
-      <main id="main-content" tabIndex={-1} className="pt-32 pb-28 px-5 md:px-10">
+      <main id="main-content" tabIndex={-1} className="pt-36 pb-28 px-5 md:px-10">
         <article className="mx-auto max-w-3xl space-y-8 text-[#FFF0CA]">
           <header className="border-b border-[#FFF0CA]/15 pb-6">
             <p className="text-[13px] uppercase tracking-[0.08em] text-[#FFF0CA]/45 mb-2">
@@ -27,8 +27,8 @@ export default function TermsPage() {
             </h2>
             <p>
               Check-in is available via contactless keypad or personal welcome
-              from 15:00 onwards. Check-out is until 11:00. Early check-in or
-              late check-out may be arranged upon availability.
+              from 14:00 onwards. Check-out is until 11:00. Early check-in or
+              late check-out may be arranged based on availability.
             </p>
           </section>
 
@@ -39,7 +39,7 @@ export default function TermsPage() {
             <p>
               Direct bookings may be cancelled free of charge up to 7 days prior
               to arrival. Cancellations within 7 days of arrival or no-shows are
-              charged at 80% of the total accommodation price.
+              charged at 50% of the total accommodation tariff.
             </p>
           </section>
 
@@ -48,8 +48,8 @@ export default function TermsPage() {
               House Quiet &amp; Care
             </h2>
             <p>
-              All Aura Nest residences are non-smoking inside. Out of respect for
-              neighbors in historic Graz townhouses, quiet hours apply from
+              All Aura Nest residences are non-smoking indoors. Out of respect
+              for neighbors in historic Mumbai precincts, quiet hours apply from
               22:00 to 07:00, and parties or commercial events are not permitted.
             </p>
           </section>

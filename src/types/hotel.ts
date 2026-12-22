@@ -87,7 +87,7 @@ export interface Room {
   area_sqm: number;
   max_guests: number;
   has_parking: boolean;
-  nightly_rate_eur: number;
+  nightly_rate_inr: number;
   location_label: string;
   address: string;
   maps_url: string;

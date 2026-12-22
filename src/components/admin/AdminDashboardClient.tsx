@@ -757,14 +757,14 @@ export function AdminDashboardClient({
                 </div>
                 <div className="space-y-1.5">
                   <label className="block text-[12px] text-[#FFF0CA]/65">
-                    Nightly Rate (€)
+                    Nightly Rate (₹)
                   </label>
                   <input
                     type="number"
-                    value={activeRoom.nightly_rate_eur}
+                    value={activeRoom.nightly_rate_inr}
                     onChange={(e) =>
                       updateActiveRoom({
-                        nightly_rate_eur: Number(e.target.value),
+                        nightly_rate_inr: Number(e.target.value),
                       })
                     }
                     className="w-full rounded-[4px] border border-[#FFF0CA]/15 bg-[#0E1201] px-3 py-2 text-[14px]"
@@ -871,7 +871,7 @@ export function AdminDashboardClient({
                         stay_label: "Boutique N°1",
                         rating: 5.0,
                         platform: "Airbnb",
-                        quote: "Memorable, calm stay in the heart of Graz.",
+                        quote: "Memorable, calm stay in the heart of Mumbai.",
                         stay_date: "December 2026",
                         is_featured: true,
                         display_order: prev.length + 1,

@@ -23,8 +23,8 @@ create table if not exists public.rooms (
   area_sqm integer not null,
   max_guests integer not null,
   has_parking boolean default false,
-  nightly_rate_eur integer default 165,
-  location_label text default 'Graz Old Town · Jakomini',
+  nightly_rate_inr integer default 16500,
+  location_label text default 'Kala Ghoda · Fort, Mumbai',
   short_description text,
   long_description text,
   features jsonb default '{}'::jsonb, -- 14-row spec table

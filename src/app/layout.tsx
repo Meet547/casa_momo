@@ -27,9 +27,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Aura Nest — Boutique Apartments in Graz, Austria",
+  title: "Aura Nest — Boutique Apartments in Mumbai, India",
   description:
-    "Between quiet minimalism and warm coziness. Nine curated boutique apartments, lofts, and garden stays in the historic heart of Graz.",
+    "Between quiet minimalism and warm coziness. Nine curated boutique apartments, lofts, and garden stays in the heritage heart of Mumbai.",
 };
 
 export default function RootLayout({

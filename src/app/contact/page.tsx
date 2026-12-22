@@ -7,9 +7,9 @@ import { WaveButton } from "@/components/ui/WaveButton";
 import { getSiteCopy, getSiteMediaMap } from "@/lib/hotel-data";
 
 export const metadata: Metadata = {
-  title: "Contact | Aura Nest Graz",
+  title: "Contact | Aura Nest Mumbai",
   description:
-    "Get in touch with Moritz at Aura Nest for direct stay inquiries, long-term stays, or local Graz tips.",
+    "Get in touch with Kabir at Aura Nest for direct stay inquiries, long-term stays, or local Mumbai tips.",
 };
 
 export default async function ContactPage() {
@@ -20,7 +20,7 @@ export default async function ContactPage() {
   return (
     <>
       <Navbar ctaLabel="Book Now" ctaHref="/book" />
-      <main id="main-content" tabIndex={-1} className="pt-28 md:pt-36 pb-24">
+      <main id="main-content" tabIndex={-1} className="pt-32 md:pt-40 pb-24">
         <section className="mx-auto max-w-[1440px] px-5 md:px-10">
           <div className="grid grid-cols-1 gap-12 md:grid-cols-12 md:items-center">
             <div className="md:col-span-6 space-y-8">
@@ -34,7 +34,7 @@ export default async function ContactPage() {
               </div>
 
               <p className="max-w-md text-[15px] md:text-[16px] leading-[1.6] text-[#FFF0CA]/75">
-                Planning an extended stay in Graz, arriving with a furry
+                Planning an extended stay in Mumbai, arriving with a furry
                 companion, or coordinating multiple apartments for a creative
                 retreat? Write or call us directly.
               </p>

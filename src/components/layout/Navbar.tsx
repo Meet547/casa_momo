@@ -42,11 +42,15 @@ export function Navbar({
   const showSolidBg = !transparentOverHero || scrolled || mobileMenuOpen;
   const useDarkInk = overLight && !mobileMenuOpen;
 
+  const headerBgClass = !showSolidBg
+    ? "bg-transparent"
+    : useDarkInk
+    ? "bg-[#FFF0CA]/90 backdrop-blur-md border-b border-[#0E1201]/10"
+    : "bg-[#0E1201]/90 backdrop-blur-md border-b border-[#FFF0CA]/10";
+
   return (
     <header
-      className={`fixed top-0 inset-x-0 z-50 transition-colors duration-300 ${
-        showSolidBg && !transparentOverHero ? "bg-transparent" : ""
-      }`}
+      className={`fixed top-0 inset-x-0 z-50 transition-colors duration-300 ${headerBgClass}`}
     >
       <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-3 px-4 py-4 md:px-12 md:py-6">
         <Link

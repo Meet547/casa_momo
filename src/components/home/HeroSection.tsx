@@ -157,7 +157,7 @@ export function HeroSection({
               />
             </div>
             <span className="text-[12px] tracking-[0.14em] uppercase text-[#FFF0CA]/65 tabular-nums">
-              {progress}% · Graz
+              {progress}% · Mumbai
             </span>
           </motion.div>
         )}

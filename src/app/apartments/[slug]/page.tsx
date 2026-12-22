@@ -26,7 +26,7 @@ export async function generateMetadata({
     return { title: "Apartment Not Found | Aura Nest" };
   }
   return {
-    title: `${room.name} | Aura Nest Graz`,
+    title: `${room.name} | Aura Nest Mumbai`,
     description: room.short_description,
   };
 }
@@ -68,8 +68,8 @@ async function ApartmentDetailContent({
               {room.name}
             </h1>
             <p className="mt-4 text-[15px] text-[#FFF0CA]/60">
-              {room.area_sqm} m² · Max {room.max_guests} Guests · From €
-              {room.nightly_rate_eur} / night
+              {room.area_sqm} m² · Max {room.max_guests} Guests · From ₹
+              {room.nightly_rate_inr.toLocaleString("en-IN")} / night
             </p>
           </div>
 
